@@ -21,6 +21,11 @@ module.exports = {
     },
   },
   plugins: ['react', 'react-hooks'],
+  settings: {
+    react: {
+      version: 'detect',
+    },
+  },
   rules: {
     'react/react-in-jsx-scope': 'error',
     'react/jsx-uses-react': 'error',

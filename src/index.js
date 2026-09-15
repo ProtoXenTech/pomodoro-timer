@@ -1,236 +1,229 @@
-// Background timer management using Chrome Alarms API
+import {
+  STATE_KEY,
+  STATE_STORAGE,
+  SETTINGS_KEY,
+  SETTINGS_STORAGE,
+  DEFAULT_STATE,
+  DEFAULT_SETTINGS,
+  getRemainingSeconds,
+  clampDuration,
+  updateBadge,
+  loadTimerState,
+  saveTimerState,
+} from './utils/timerUtils';
+
+// Fires once when the timer should complete.
 const ALARM_NAME = 'pomodoroTimer';
+// Ticks once a minute to refresh the toolbar badge while running.
+const BADGE_ALARM_NAME = 'pomodoroBadge';
 
-// Load timer state and continue countdown if needed
-const initializeTimer = async () => {
-  try {
-    const result = await chrome.storage.sync.get(['pomodoroState']);
-    const state = result.pomodoroState;
+// ---------- state helpers ----------
 
-    if (state && state.isRunning && state.timeRemaining > 0) {
-      // Calculate time elapsed since popup was closed
-      const timeElapsed = Math.floor((Date.now() - state.startTime) / 1000);
-      const actualTimeRemaining = Math.max(
-        0,
-        state.timeRemaining - timeElapsed
-      );
-
-      if (actualTimeRemaining > 0) {
-        // Update state and continue timer with alarm
-        chrome.storage.sync.set({
-          pomodoroState: {
-            ...state,
-            timeRemaining: actualTimeRemaining,
-          },
-        });
-
-        // Start background timer using alarms
-        startBackgroundAlarm(actualTimeRemaining);
-        updateBadge(actualTimeRemaining);
-      } else {
-        // Timer completed while popup was closed
-        chrome.storage.sync.set({
-          pomodoroState: {
-            ...state,
-            isRunning: false,
-            timeRemaining: 0,
-          },
-        });
-
-        chrome.notifications.create({
-          type: 'basic',
-          iconUrl: 'icons/icon-48.png',
-          title: 'Timer Complete!',
-          message: 'Your Pomodoro session has ended.',
-        });
-
-        updateBadge(0);
-      }
-    }
-  } catch (error) {
-    console.error('Error initializing timer:', error);
-  }
+const getState = async () => {
+  const result = await chrome.storage[STATE_STORAGE].get([STATE_KEY]);
+  return { ...DEFAULT_STATE, ...(result[STATE_KEY] || {}) };
 };
 
-// Start background timer using Chrome Alarms API
-const startBackgroundAlarm = (timeRemaining) => {
-  // Clear any existing alarm
-  chrome.alarms.clear(ALARM_NAME);
+const setState = async (partial) => {
+  const current = await getState();
+  const next = { ...current, ...partial };
+  await chrome.storage[STATE_STORAGE].set({ [STATE_KEY]: next });
+  return next;
+};
 
-  // Create alarm for timer completion
-  chrome.alarms.create(ALARM_NAME, {
-    delayInMinutes: timeRemaining / 60, // Convert seconds to minutes
-    periodInMinutes: undefined, // One-time alarm
+const clearAlarms = () => {
+  chrome.alarms.clear(ALARM_NAME);
+  chrome.alarms.clear(BADGE_ALARM_NAME);
+};
+
+const getSettings = async () => {
+  const result = await chrome.storage[SETTINGS_STORAGE].get([SETTINGS_KEY]);
+  return { ...DEFAULT_SETTINGS, ...(result[SETTINGS_KEY] || {}) };
+};
+
+// ---------- timer operations ----------
+
+const startTimer = async (seconds) => {
+  const requested = Math.floor(Number(seconds));
+  let total = requested;
+  if (!Number.isFinite(total) || total <= 0) {
+    const current = await getState();
+    total = (current.duration || DEFAULT_STATE.duration) * 60;
+  }
+
+  const endTime = Date.now() + total * 1000;
+  clearAlarms();
+  await setState({ isRunning: true, endTime, timeRemaining: total });
+  // Absolute `when` avoids rounding through delayInMinutes.
+  chrome.alarms.create(ALARM_NAME, { when: endTime });
+  chrome.alarms.create(BADGE_ALARM_NAME, { periodInMinutes: 1 });
+  updateBadge(total, total);
+};
+
+const pauseTimer = async () => {
+  const state = await getState();
+  const remaining = getRemainingSeconds(state);
+  clearAlarms();
+  await setState({ isRunning: false, endTime: null, timeRemaining: remaining });
+  updateBadge(remaining, state.duration * 60);
+};
+
+const resetTimer = async () => {
+  const state = await getState();
+  const total = (state.duration || DEFAULT_STATE.duration) * 60;
+  clearAlarms();
+  await setState({ isRunning: false, endTime: null, timeRemaining: total });
+  updateBadge(total, total);
+};
+
+const setDuration = async (minutes) => {
+  const requested = Math.floor(Number(minutes));
+  const duration = Number.isFinite(requested)
+    ? clampDuration(requested)
+    : DEFAULT_STATE.duration;
+  const total = duration * 60;
+  clearAlarms();
+  await setState({
+    duration,
+    isRunning: false,
+    endTime: null,
+    timeRemaining: total,
   });
-
-  // Start periodic updates for badge and storage
-  updateTimerPeriodically(timeRemaining);
+  updateBadge(total, total);
 };
 
-// Clear background alarm
-const clearBackgroundAlarm = () => {
-  chrome.alarms.clear(ALARM_NAME);
-};
+// Runs once even if the completion alarm and startup init fire together.
+let completing = false;
+const completeTimer = async () => {
+  if (completing) return;
+  completing = true;
 
-// Update timer periodically (every second) for badge and storage
-let updateInterval = null;
-const updateTimerPeriodically = (initialTime) => {
-  // Clear any existing interval
-  if (updateInterval) {
-    clearInterval(updateInterval);
-  }
+  try {
+    const state = await getState();
+    if (!state.isRunning) return; // Already completed elsewhere.
 
-  let timeRemaining = initialTime;
+    clearAlarms();
+    await setState({ isRunning: false, endTime: null, timeRemaining: 0 });
+    updateBadge(0);
 
-  updateInterval = setInterval(() => {
-    timeRemaining--;
-
-    updateBadge(timeRemaining);
-
-    // Update storage with current time
-    chrome.storage.sync.get(['pomodoroState'], (result) => {
-      const state = result.pomodoroState;
-      if (state) {
-        chrome.storage.sync.set({
-          pomodoroState: {
-            ...state,
-            timeRemaining,
-          },
-        });
-      }
+    chrome.notifications.create({
+      type: 'basic',
+      iconUrl: 'icons/icon-48.png',
+      title: 'Timer Complete!',
+      message: 'Your Pomodoro session has ended.',
     });
 
-    if (timeRemaining <= 0) {
-      clearInterval(updateInterval);
-      updateInterval = null;
+    const settings = await getSettings();
+    if (settings.autoOpenPopupOnComplete !== false && chrome.action.openPopup) {
+      // Needs Chrome 127+; silently no-op on older versions.
+      chrome.action.openPopup().catch(() => {});
     }
-  }, 1000);
-};
-
-// Stop timer updates
-const stopTimerUpdates = () => {
-  if (updateInterval) {
-    clearInterval(updateInterval);
-    updateInterval = null;
+  } finally {
+    completing = false;
   }
 };
 
-// Update badge with current time
-const updateBadge = (timeRemaining) => {
-  if (timeRemaining > 0) {
-    const mins = Math.floor(timeRemaining / 60);
-    const secs = timeRemaining % 60;
-    const text = mins > 0 ? `${mins}m` : `${secs}s`;
-    chrome.action.setBadgeText({ text });
-    chrome.action.setBadgeBackgroundColor({ color: '#4CAF50' });
-  } else {
-    chrome.action.setBadgeText({ text: '' });
-  }
+const refreshBadge = async () => {
+  const state = await getState();
+  updateBadge(getRemainingSeconds(state), state.duration * 60);
 };
 
-// Handle alarm events
+// Re-arm alarms on a real browser start / extension install using the absolute
+// end time (alarms survive worker suspension on their own).
+// Deduplicated so startup + install cannot both complete a timer.
+let initInFlight = null;
+const initializeTimer = () => {
+  if (initInFlight) return initInFlight;
+
+  initInFlight = (async () => {
+    try {
+      const state = await loadTimerState();
+      if (!state.isRunning) {
+        updateBadge(0);
+        return;
+      }
+
+      const remaining = getRemainingSeconds(state);
+      if (remaining > 0) {
+        await saveTimerState({ ...state, timeRemaining: remaining });
+        clearAlarms();
+        chrome.alarms.create(ALARM_NAME, {
+          when: Date.now() + remaining * 1000,
+        });
+        chrome.alarms.create(BADGE_ALARM_NAME, { periodInMinutes: 1 });
+        updateBadge(remaining, state.duration * 60);
+      } else {
+        // Finished while nothing was listening.
+        await completeTimer();
+      }
+    } catch (error) {
+      console.error('Error initializing timer:', error);
+    } finally {
+      initInFlight = null;
+    }
+  })();
+
+  return initInFlight;
+};
+
+// ---------- event wiring ----------
+
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === ALARM_NAME) {
-    // Timer completed
-    stopTimerUpdates();
-
-    chrome.storage.sync.get(['pomodoroState', 'settings'], (result) => {
-      const state = result.pomodoroState;
-      const settings = result.settings || {};
-
-      if (state) {
-        chrome.storage.sync.set({
-          pomodoroState: {
-            ...state,
-            isRunning: false,
-            timeRemaining: 0,
-          },
-        });
-      }
-
-      // Show notification
-      chrome.notifications.create({
-        type: 'basic',
-        iconUrl: 'icons/icon-48.png',
-        title: 'Timer Complete!',
-        message: 'Your Pomodoro session has ended.',
-      });
-
-      // Auto-open popup if setting is enabled
-      if (settings.autoOpenPopupOnComplete !== false) {
-        chrome.action.openPopup().catch(() => {
-          // Silently fail if popup can't open (e.g., browser restrictions)
-        });
-      }
-    });
-
-    updateBadge(0);
+    completeTimer();
+  } else if (alarm.name === BADGE_ALARM_NAME) {
+    refreshBadge();
   }
 });
 
-// Handle messages from popup
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.action === 'startTimer') {
-    const { timeRemaining } = request;
-    startBackgroundAlarm(timeRemaining);
-    sendResponse({ success: true });
-  } else if (request.action === 'stopTimer') {
-    clearBackgroundAlarm();
-    stopTimerUpdates();
-    chrome.storage.sync.get(['pomodoroState'], (result) => {
-      const state = result.pomodoroState;
-      if (state) {
-        chrome.storage.sync.set({
-          pomodoroState: {
-            ...state,
-            isRunning: false,
-          },
-        });
-      }
-    });
-    sendResponse({ success: true });
-  } else if (request.action === 'resetTimer') {
-    clearBackgroundAlarm();
-    stopTimerUpdates();
-    chrome.storage.sync.get(['pomodoroState'], (result) => {
-      const state = result.pomodoroState;
-      if (state) {
-        chrome.storage.sync.set({
-          pomodoroState: {
-            ...state,
-            isRunning: false,
-            timeRemaining: state.duration * 60,
-          },
-        });
-        updateBadge(state.duration * 60);
-      }
-    });
-    sendResponse({ success: true });
+  switch (request.action) {
+    case 'startTimer':
+      startTimer(request.timeRemaining);
+      break;
+    case 'stopTimer':
+      pauseTimer();
+      break;
+    case 'resetTimer':
+      resetTimer();
+      break;
+    case 'setDuration':
+      setDuration(request.duration);
+      break;
+    default:
+      return false;
   }
+  sendResponse({ success: true });
+  return false;
 });
 
-// Extension installation
-chrome.runtime.onInstalled.addListener(() => {
-  // Initialize default state and settings
-  chrome.storage.sync.set({
-    pomodoroState: {
-      duration: 25,
-      timeRemaining: 25 * 60,
-      isRunning: false,
-      startTime: null,
-      pausedTime: 0,
-    },
-    settings: {
-      autoOpenPopupOnComplete: true,
-      theme: 'dark',
-    },
-  });
-});
+// Seed defaults only when missing so updates never wipe user data.
+const seedDefaults = async () => {
+  const [localState, syncState, syncSettings] = await Promise.all([
+    chrome.storage.local.get([STATE_KEY]),
+    chrome.storage.sync.get([STATE_KEY]),
+    chrome.storage.sync.get([SETTINGS_KEY]),
+  ]);
 
-// Extension startup
-chrome.runtime.onStartup.addListener(() => {
-  initializeTimer();
-});
+  if (!localState[STATE_KEY]) {
+    const legacy = syncState[STATE_KEY];
+    await chrome.storage.local.set({
+      [STATE_KEY]: legacy
+        ? { ...DEFAULT_STATE, ...legacy }
+        : { ...DEFAULT_STATE },
+    });
+    if (legacy) {
+      await chrome.storage.sync.remove([STATE_KEY]);
+    }
+  }
 
-// Initialize on first load
-initializeTimer();
+  if (!syncSettings[SETTINGS_KEY]) {
+    await chrome.storage.sync.set({ [SETTINGS_KEY]: { ...DEFAULT_SETTINGS } });
+  }
+};
+
+chrome.runtime.onInstalled.addListener(async () => {
+  await seedDefaults();
+  await initializeTimer();
+});
+chrome.runtime.onStartup.addListener(initializeTimer);

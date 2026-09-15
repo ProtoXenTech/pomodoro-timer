@@ -1,41 +1,8 @@
-// Dark Glassmorphism Design Variables - High Contrast Theme
-$glass-bg-dark: rgba(0, 0, 0, 0.25);
-$glass-bg-vibrant-dark: linear-gradient(
-  135deg,
-  rgba(0, 0, 20, 0.3) 0%,
-  rgba(20, 0, 40, 0.25) 50%,
-  rgba(0, 20, 80, 0.2) 100%
-);
-
-$glass-border-dark: rgba(255, 255, 255, 0.1);
+// Design tokens. Theme-dependent values are CSS custom properties (below) so
+// they can switch at runtime; SCSS vars hold build-time constants only.
 $glass-blur: 12px;
-$glass-blur-strong: 20px;
-$glass-shadow-dark: 0 8px 32px rgba(0, 0, 0, 0.4);
-$glass-shadow-dark-vibrant:
-  0 8px 32px rgba(0, 0, 20, 0.2),
-  0 4px 16px rgba(20, 0, 40, 0.15),
-  0 2px 8px rgba(0, 20, 80, 0.1);
-
-// Dark Gradient Backgrounds
-$gradient-dark-1: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
-$gradient-dark-2: linear-gradient(120deg, #1f1f3a 0%, #2d2d44 100%);
-$gradient-dark-3: linear-gradient(120deg, #16213e 0%, #1f2937 100%);
-$gradient-dark-4: linear-gradient(160deg, #0d1117 0%, #1a1a2e 100%);
-
-// High Contrast Colors
-$text-primary: #ffffff;
-$text-secondary: #e0e0e0;
-$text-accent: #4ade80;
-$text-shadow-dark: 0 1px 3px rgba(0, 0, 0, 0.8);
-$text-shadow-strong: 0 2px 5px rgba(0, 0, 0, 0.9);
-
-// Theme-Agnostic Design Variables
-$glass-blur: 12px;
-$glass-blur-strong: 20px;
 $transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-$transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 $transition-quick: all 0.2s ease;
-$transition-theme: 0.3s ease-in-out;
 
 // Dark Theme Variables
 :root,
@@ -64,6 +31,7 @@ $transition-theme: 0.3s ease-in-out;
   --text-accent: #4ade80;
   --text-shadow-dark: 0 1px 3px rgba(0, 0, 0, 0.8);
   --text-shadow-strong: 0 2px 5px rgba(0, 0, 0, 0.9);
+  --transition-theme: 0.3s ease-in-out;
 }
 
 // Light Theme Variables
@@ -93,13 +61,6 @@ $transition-theme: 0.3s ease-in-out;
   --text-shadow-dark: 0 1px 2px rgba(0, 0, 0, 0.1);
   --text-shadow-strong: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
-
-// Legacy variables for compatibility (mapping to new system)
-$glass-bg-dark: rgba(0, 0, 0, 0.25);
-$glass-border-dark: rgba(255, 255, 255, 0.1);
-$text-primary: #ffffff;
-$text-secondary: #e0e0e0;
-$text-accent: #4ade80;
 
 // Simplified dark background mixin
 @mixin animated-background() {
@@ -552,22 +513,10 @@ $text-accent: #4ade80;
   text-shadow: 0 0 10px rgba(255, 107, 107, 0.8);
 }
 
-// Enhanced animations
-@keyframes pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.1);
-  }
-}
-
-// Body background for extension
+// Body background for extension. Width/min-height live in popup.html as the
+// pre-CSS baseline; background is theme-aware, so it belongs here.
 body {
   @include animated-background;
-  min-height: 400px;
-  overflow-x: hidden;
 }
 
 // Responsive adjustments

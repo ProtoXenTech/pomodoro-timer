@@ -3,73 +3,208 @@ import {
   formatTime,
   calculateTimeFromAngle,
   calculateProgress,
+  getRemainingSeconds,
+  clampDuration,
   loadTimerState,
   loadSettings,
   saveSettings,
+  STATE_KEY,
+  SETTINGS_KEY,
+  MIN_DURATION,
+  MAX_DURATION,
+  DEFAULT_DURATION,
 } from '../../utils/timerUtils';
-import { getTimerProgressColor } from '../../utils/themeColors';
+import { getTimerProgressColor, getThemeColors } from '../../utils/themeColors';
 import './PomodoroTimer.scss';
 
+// Fire-and-forget message with runtime.lastError handled.
+const sendMessage = (message) =>
+  new Promise((resolve) => {
+    chrome.runtime.sendMessage(message, (response) => {
+      if (chrome.runtime.lastError) {
+        console.error(chrome.runtime.lastError.message);
+        resolve(null);
+        return;
+      }
+      resolve(response || null);
+    });
+  });
+
 const PomodoroTimer = () => {
-  const [duration, setDuration] = useState(25); // minutes
-  const [timeRemaining, setTimeRemaining] = useState(25 * 60); // seconds
+  const [duration, setDuration] = useState(DEFAULT_DURATION); // minutes
+  const [timeRemaining, setTimeRemaining] = useState(DEFAULT_DURATION * 60); // seconds
   const [isRunning, setIsRunning] = useState(false);
+  const [endTime, setEndTime] = useState(null); // absolute ms while running
   const [customDuration, setCustomDuration] = useState(''); // for input field
   const [isCustomActive, setIsCustomActive] = useState(false);
-  const [theme, setTheme] = useState('dark'); // Dark default as requested
-  const [autoOpenPopup, setAutoOpenPopup] = useState(true); // Auto-open on completion
-  const debounceRef = useRef(null);
+  const [theme, setTheme] = useState('dark');
+  const [autoOpenPopup, setAutoOpenPopup] = useState(true);
+  const durationDebounceRef = useRef(null);
   const svgRef = useRef(null);
 
-  // Load saved state and theme on mount
+  // Keep the inline theme-init script (localStorage) in sync with the real theme.
+  const applyTheme = useCallback((nextTheme) => {
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    try {
+      localStorage.setItem('theme', nextTheme);
+    } catch (error) {
+      // localStorage can be unavailable; the attribute above still applies.
+      void error;
+    }
+  }, []);
+
+  // Load saved state and preferences on mount.
   useEffect(() => {
+    let cancelled = false;
+
     const loadState = async () => {
-      // Load timer state
       const state = await loadTimerState();
+      if (cancelled) return;
+
+      const remaining = getRemainingSeconds(state);
       setDuration(state.duration);
-      setTimeRemaining(state.timeRemaining);
-      setIsRunning(state.isRunning);
+      setTimeRemaining(remaining);
+      setIsRunning(state.isRunning && remaining > 0);
+      setEndTime(state.isRunning && remaining > 0 ? state.endTime : null);
       setCustomDuration('');
       setIsCustomActive(false);
 
-      // Load theme and settings preferences
       try {
-        const [settings] = await Promise.all([loadSettings()]);
-
+        const settings = await loadSettings();
+        if (cancelled) return;
         setTheme(settings.theme);
         setAutoOpenPopup(settings.autoOpenPopupOnComplete);
-        document.documentElement.setAttribute('data-theme', settings.theme);
+        applyTheme(settings.theme);
       } catch (error) {
         console.error('Failed to load settings:', error);
       }
     };
-    loadState();
-  }, []);
 
-  // Listen for storage updates from background script
+    loadState();
+    return () => {
+      cancelled = true;
+    };
+  }, [applyTheme]);
+
+  // Listen for state/settings updates from the background script.
   useEffect(() => {
     const handleStorageChange = (changes, namespace) => {
-      if (namespace === 'sync' && changes.pomodoroState) {
-        const newState = changes.pomodoroState.newValue;
-        setTimeRemaining(newState.timeRemaining);
-        setIsRunning(newState.isRunning);
+      if (namespace === 'local' && changes[STATE_KEY]) {
+        const newState = changes[STATE_KEY].newValue;
+        if (!newState) return;
         setDuration(newState.duration);
+        setIsRunning(newState.isRunning);
+        setEndTime(newState.endTime || null);
+        setTimeRemaining(getRemainingSeconds(newState));
       }
 
-      if (namespace === 'sync' && changes.settings) {
-        const newSettings = changes.settings.newValue;
-        setTheme(newSettings.theme);
-        setAutoOpenPopup(newSettings.autoOpenPopupOnComplete);
-        document.documentElement.setAttribute('data-theme', newSettings.theme);
+      if (namespace === 'sync' && changes[SETTINGS_KEY]) {
+        const newSettings = changes[SETTINGS_KEY].newValue;
+        if (!newSettings) return;
+        setTheme(newSettings.theme || 'dark');
+        setAutoOpenPopup(newSettings.autoOpenPopupOnComplete !== false);
+        applyTheme(newSettings.theme || 'dark');
       }
     };
 
     chrome.storage.onChanged.addListener(handleStorageChange);
-
     return () => {
       chrome.storage.onChanged.removeListener(handleStorageChange);
     };
+  }, [applyTheme]);
+
+  // Tick locally while the popup is open; the background only owns the alarm.
+  useEffect(() => {
+    if (!isRunning || !endTime) return undefined;
+
+    const tick = () => {
+      const remaining = Math.max(0, Math.round((endTime - Date.now()) / 1000));
+      setTimeRemaining(remaining);
+      if (remaining <= 0) {
+        setIsRunning(false);
+        setEndTime(null);
+      }
+    };
+
+    tick();
+    const intervalId = setInterval(tick, 1000);
+    return () => clearInterval(intervalId);
+  }, [isRunning, endTime]);
+
+  const clearPendingDuration = useCallback(() => {
+    if (durationDebounceRef.current) {
+      clearTimeout(durationDebounceRef.current);
+      durationDebounceRef.current = null;
+    }
   }, []);
+
+  useEffect(() => clearPendingDuration, [clearPendingDuration]);
+
+  const sendSetDuration = useCallback((minutes) => {
+    sendMessage({ action: 'setDuration', duration: minutes });
+  }, []);
+
+  // Debounced duration write (dial drag / typing).
+  const schedulePersistDuration = useCallback(
+    (minutes) => {
+      clearPendingDuration();
+      durationDebounceRef.current = setTimeout(() => {
+        durationDebounceRef.current = null;
+        sendSetDuration(minutes);
+      }, 300);
+    },
+    [clearPendingDuration, sendSetDuration]
+  );
+
+  const applyLocalDuration = useCallback((minutes) => {
+    setDuration(minutes);
+    setTimeRemaining(minutes * 60);
+    setIsRunning(false);
+    setEndTime(null);
+  }, []);
+
+  const handleStart = useCallback(async () => {
+    // Never let a debounced duration write cancel the timer we're starting.
+    clearPendingDuration();
+
+    const startSeconds = timeRemaining === 0 ? duration * 60 : timeRemaining;
+
+    setTimeRemaining(startSeconds);
+    setIsRunning(true);
+    setEndTime(Date.now() + startSeconds * 1000);
+
+    const response = await sendMessage({
+      action: 'startTimer',
+      timeRemaining: startSeconds,
+    });
+
+    if (!response || !response.success) {
+      setIsRunning(false);
+      setEndTime(null);
+    }
+  }, [duration, timeRemaining, clearPendingDuration]);
+
+  const handleStop = useCallback(async () => {
+    clearPendingDuration();
+
+    const remaining = endTime
+      ? Math.max(0, Math.round((endTime - Date.now()) / 1000))
+      : timeRemaining;
+
+    await sendMessage({ action: 'stopTimer' });
+    setIsRunning(false);
+    setEndTime(null);
+    setTimeRemaining(remaining);
+  }, [endTime, timeRemaining, clearPendingDuration]);
+
+  const handleReset = useCallback(async () => {
+    clearPendingDuration();
+
+    await sendMessage({ action: 'resetTimer' });
+    setIsRunning(false);
+    setEndTime(null);
+    setTimeRemaining(duration * 60);
+  }, [duration, clearPendingDuration]);
 
   const handleCircleClick = useCallback(
     (event) => {
@@ -79,182 +214,134 @@ const PomodoroTimer = () => {
       if (!svg) return;
 
       const rect = svg.getBoundingClientRect();
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const x = event.clientX - rect.left - centerX;
-      const y = event.clientY - rect.top - centerY;
+      const x = event.clientX - (rect.left + rect.width / 2);
+      const y = event.clientY - (rect.top + rect.height / 2);
 
-      // Calculate angle from -90 degrees (top) in radians
       let angle = Math.atan2(y, x) * (180 / Math.PI) + 90;
       if (angle < 0) angle += 360;
 
-      // Convert angle to minutes (use max of 60 for circle, or current duration if higher)
       const maxMinutes = Math.max(60, duration);
-      const newDuration = calculateTimeFromAngle(angle, maxMinutes);
-      setDuration(newDuration);
-      setTimeRemaining(newDuration * 60);
+      const newDuration = clampDuration(
+        calculateTimeFromAngle(angle, maxMinutes) || MIN_DURATION
+      );
+
+      applyLocalDuration(newDuration);
+      setCustomDuration('');
+      setIsCustomActive(false);
+      schedulePersistDuration(newDuration);
     },
-    [isRunning, duration]
+    [isRunning, duration, applyLocalDuration, schedulePersistDuration]
   );
 
-  const handleStart = useCallback(async () => {
-    const startTimeValue = timeRemaining === 0 ? duration * 60 : timeRemaining;
-
-    try {
-      // Update state first
-      await chrome.storage.sync.set({
-        pomodoroState: {
-          duration,
-          timeRemaining: startTimeValue,
-          isRunning: true,
-          startTime: Date.now(),
-          pausedTime: 0,
-        },
-      });
-
-      // Send message to background script to start timer
-      chrome.runtime.sendMessage(
-        {
-          action: 'startTimer',
-          timeRemaining: startTimeValue,
-        },
-        (response) => {
-          if (response && response.success) {
-            setTimeRemaining(startTimeValue);
-            setIsRunning(true);
-          }
-        }
-      );
-    } catch (error) {
-      console.error('Error starting timer:', error);
-    }
-  }, [duration, timeRemaining]);
-
-  const handleStop = useCallback(async () => {
-    try {
-      // Send message to background script to stop timer
-      chrome.runtime.sendMessage(
-        {
-          action: 'stopTimer',
-        },
-        (response) => {
-          if (response && response.success) {
-            setIsRunning(false);
-          }
-        }
-      );
-    } catch (error) {
-      console.error('Error stopping timer:', error);
-    }
-  }, []);
-
-  const handleReset = useCallback(async () => {
-    try {
-      // Send message to background script to reset timer
-      chrome.runtime.sendMessage(
-        {
-          action: 'resetTimer',
-        },
-        (response) => {
-          if (response && response.success) {
-            setTimeRemaining(duration * 60);
-            setIsRunning(false);
-          }
-        }
-      );
-    } catch (error) {
-      console.error('Error resetting timer:', error);
-    }
-  }, [duration]);
-
-  const handleCustomDurationChange = useCallback((e) => {
-    const value = e.target.value;
-
-    if (value === '' || /^\d+$/.test(value)) {
-      setCustomDuration(value);
-      setIsCustomActive(true);
-
-      // Clear existing debounce
-      if (debounceRef.current) {
-        clearTimeout(debounceRef.current);
+  const handleDialKeyDown = useCallback(
+    (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        if (isRunning) handleStop();
+        else handleStart();
+        return;
       }
 
-      // Debounce the timer update
-      debounceRef.current = setTimeout(async () => {
-        const minutes = parseInt(value, 10);
-        if (minutes >= 1 && minutes <= 180) {
-          try {
-            // Update duration in storage
-            await chrome.storage.sync.set({
-              pomodoroState: {
-                duration: minutes,
-                timeRemaining: minutes * 60,
-                isRunning: false,
-                startTime: null,
-                pausedTime: 0,
-              },
-            });
+      if (isRunning) return;
+      if (
+        ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft'].includes(event.key)
+      ) {
+        event.preventDefault();
+        const delta =
+          event.key === 'ArrowUp' || event.key === 'ArrowRight' ? 1 : -1;
+        const next = clampDuration(duration + delta);
+        applyLocalDuration(next);
+        setCustomDuration('');
+        setIsCustomActive(false);
+        schedulePersistDuration(next);
+      }
+    },
+    [
+      isRunning,
+      duration,
+      applyLocalDuration,
+      schedulePersistDuration,
+      handleStart,
+      handleStop,
+    ]
+  );
 
-            setDuration(minutes);
-            setTimeRemaining(minutes * 60);
-          } catch (error) {
-            console.error('Error setting custom duration:', error);
-          }
-        } else if (value === '') {
-          setIsCustomActive(false);
-        }
-      }, 300);
-    }
-  }, []);
+  const handleQuickSelect = useCallback(
+    (minutes) => {
+      if (isRunning) return;
+      applyLocalDuration(minutes);
+      setCustomDuration('');
+      setIsCustomActive(false);
+      clearPendingDuration();
+      sendSetDuration(minutes);
+    },
+    [isRunning, applyLocalDuration, clearPendingDuration, sendSetDuration]
+  );
+
+  const handleCustomDurationChange = useCallback(
+    (event) => {
+      const value = event.target.value;
+      if (value !== '' && !/^\d+$/.test(value)) return;
+
+      setCustomDuration(value);
+
+      if (value === '') {
+        setIsCustomActive(false);
+        return;
+      }
+
+      setIsCustomActive(true);
+      const minutes = parseInt(value, 10);
+      if (minutes >= MIN_DURATION && minutes <= MAX_DURATION) {
+        applyLocalDuration(minutes);
+        schedulePersistDuration(minutes);
+      }
+    },
+    [applyLocalDuration, schedulePersistDuration]
+  );
 
   const handleCustomDurationBlur = useCallback(() => {
-    // Clear any pending debounce
-    if (debounceRef.current) {
-      clearTimeout(debounceRef.current);
-    }
+    // Flush (not cancel) any pending write so a quick blur doesn't lose the value.
+    clearPendingDuration();
 
-    // Reset input if empty after blur
-    if (customDuration === '') {
+    const minutes = parseInt(customDuration, 10);
+    if (customDuration === '' || Number.isNaN(minutes)) {
       setIsCustomActive(false);
+      return;
     }
-  }, [customDuration]);
 
-  const handleCustomDurationFocus = useCallback((e) => {
-    e.target.select(); // Auto-select all text when focused
+    const clamped = clampDuration(minutes);
+    if (clamped !== minutes) setCustomDuration(String(clamped));
+    applyLocalDuration(clamped);
+    sendSetDuration(clamped);
+  }, [
+    customDuration,
+    clearPendingDuration,
+    applyLocalDuration,
+    sendSetDuration,
+  ]);
+
+  const handleCustomDurationFocus = useCallback((event) => {
+    event.target.select(); // Auto-select all text when focused
   }, []);
 
   const toggleTheme = useCallback(async () => {
     const newTheme = theme === 'dark' ? 'light' : 'dark';
-    const updatedSettings = { theme: newTheme, autoOpenPopup };
-
     setTheme(newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme);
-
-    try {
-      await saveSettings(updatedSettings);
-    } catch (error) {
-      console.error('Failed to save settings:', error);
-    }
-  }, [theme, autoOpenPopup]);
+    applyTheme(newTheme);
+    await saveSettings({ theme: newTheme });
+  }, [theme, applyTheme]);
 
   const toggleAutoOpenPopup = useCallback(async () => {
-    const newAutoOpenPopup = !autoOpenPopup;
-    const updatedSettings = {
-      theme,
-      autoOpenPopupOnComplete: newAutoOpenPopup,
-    };
+    const next = !autoOpenPopup;
+    setAutoOpenPopup(next);
+    await saveSettings({ autoOpenPopupOnComplete: next });
+  }, [autoOpenPopup]);
 
-    setAutoOpenPopup(newAutoOpenPopup);
-
-    try {
-      await saveSettings(updatedSettings);
-    } catch (error) {
-      console.error('Failed to save auto-open setting:', error);
-    }
-  }, [theme, autoOpenPopup]);
-
-  const progress = calculateProgress(timeRemaining, duration * 60);
+  const totalSeconds = duration * 60;
+  const progress = calculateProgress(timeRemaining, totalSeconds);
   const timerColor = getTimerProgressColor(progress);
+  const themeColors = getThemeColors(theme);
   const formattedTime = formatTime(timeRemaining);
 
   return (
@@ -271,6 +358,14 @@ const PomodoroTimer = () => {
           viewBox="0 0 220 220"
           className="timer-svg"
           onClick={handleCircleClick}
+          onKeyDown={handleDialKeyDown}
+          role="slider"
+          tabIndex={isRunning ? -1 : 0}
+          aria-label="Timer duration dial"
+          aria-valuemin={MIN_DURATION}
+          aria-valuemax={Math.max(60, duration)}
+          aria-valuenow={duration}
+          aria-disabled={isRunning}
           style={{ cursor: isRunning ? 'default' : 'pointer' }}
         >
           <circle
@@ -301,36 +396,11 @@ const PomodoroTimer = () => {
             dominantBaseline="middle"
             fontSize={theme === 'light' ? '32' : '28'}
             fontWeight="bold"
-            fill={theme === 'light' ? '#0f0f23' : '#ffffff'}
-            style={{
-              textShadow:
-                theme === 'light'
-                  ? '0 1px 3px rgba(0, 0, 0, 0.2)'
-                  : '0 2px 5px rgba(0, 0, 0, 0.8)',
-            }}
+            fill={themeColors.PRIMARY}
+            style={{ textShadow: themeColors.TEXT_SHADOW }}
           >
             {formattedTime}
           </text>
-          {!isRunning && (
-            <text
-              x="110"
-              y="130"
-              textAnchor="middle"
-              dominantBaseline="middle"
-              fontSize="12"
-              fill={
-                theme === 'light'
-                  ? 'rgba(0, 0, 0, 0.6)'
-                  : 'rgba(255, 255, 255, 0.8)'
-              }
-              style={{
-                textShadow:
-                  theme === 'light'
-                    ? '0 1px 2px rgba(0, 0, 0, 0.1)'
-                    : '0 1px 2px rgba(0, 0, 0, 0.3)',
-              }}
-            />
-          )}
         </svg>
       </div>
 
@@ -340,12 +410,8 @@ const PomodoroTimer = () => {
             Stop
           </button>
         ) : (
-          <button
-            onClick={handleStart}
-            className="btn btn-start"
-            disabled={timeRemaining === 0 && duration === 0}
-          >
-            {timeRemaining === 0 ? 'Start' : 'Start'}
+          <button onClick={handleStart} className="btn btn-start">
+            {timeRemaining === 0 ? 'Restart' : 'Start'}
           </button>
         )}
         <button onClick={handleReset} className="btn btn-reset">
@@ -359,29 +425,7 @@ const PomodoroTimer = () => {
           {[5, 15, 25, 45, 60].map((mins) => (
             <button
               key={mins}
-              onClick={async () => {
-                if (!isRunning) {
-                  try {
-                    // Update duration in storage
-                    await chrome.storage.sync.set({
-                      pomodoroState: {
-                        duration: mins,
-                        timeRemaining: mins * 60,
-                        isRunning: false,
-                        startTime: null,
-                        pausedTime: 0,
-                      },
-                    });
-
-                    setDuration(mins);
-                    setTimeRemaining(mins * 60);
-                    setCustomDuration('');
-                    setIsCustomActive(false);
-                  } catch (error) {
-                    console.error('Error setting duration:', error);
-                  }
-                }
-              }}
+              onClick={() => handleQuickSelect(mins)}
               className={`quick-btn ${duration === mins && !isCustomActive ? 'active' : ''}`}
               disabled={isRunning}
             >
@@ -390,15 +434,17 @@ const PomodoroTimer = () => {
           ))}
           <input
             type="text"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            maxLength={3}
             value={customDuration}
             onChange={handleCustomDurationChange}
             onBlur={handleCustomDurationBlur}
             onFocus={handleCustomDurationFocus}
             placeholder="Custom"
+            aria-label={`Custom duration in minutes (${MIN_DURATION}-${MAX_DURATION})`}
             className={`quick-btn quick-btn-input ${isCustomActive ? 'active custom-active' : ''}`}
             disabled={isRunning}
-            min="1"
-            max="180"
           />
         </div>
       </div>

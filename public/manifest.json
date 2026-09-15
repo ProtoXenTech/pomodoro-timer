@@ -23,7 +23,5 @@
   "background": {
     "service_worker": "index.js"
   },
-  "permissions": ["storage", "notifications", "alarms"],
-
-  "host_permissions": []
+  "permissions": ["storage", "notifications", "alarms"]
 }
