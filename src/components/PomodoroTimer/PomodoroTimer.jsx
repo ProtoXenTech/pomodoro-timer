@@ -15,6 +15,13 @@ import {
   DEFAULT_DURATION,
 } from '../../utils/timerUtils';
 import { getTimerProgressColor, getThemeColors } from '../../utils/themeColors';
+import {
+  SOUND_PRESETS,
+  DEFAULT_SOUND_PRESET,
+  DEFAULT_SOUND_VOLUME,
+  getSoundPreset,
+  playSound,
+} from '../../utils/sound';
 import './PomodoroTimer.scss';
 
 // Fire-and-forget message with runtime.lastError handled.
@@ -39,7 +46,12 @@ const PomodoroTimer = () => {
   const [isCustomActive, setIsCustomActive] = useState(false);
   const [theme, setTheme] = useState('dark');
   const [autoOpenPopup, setAutoOpenPopup] = useState(true);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [soundVolume, setSoundVolume] = useState(DEFAULT_SOUND_VOLUME);
+  const [soundPreset, setSoundPreset] = useState(DEFAULT_SOUND_PRESET);
+  const [soundPanelOpen, setSoundPanelOpen] = useState(false);
   const durationDebounceRef = useRef(null);
+  const volumeDebounceRef = useRef(null);
   const svgRef = useRef(null);
 
   // Keep the inline theme-init script (localStorage) in sync with the real theme.
@@ -74,6 +86,13 @@ const PomodoroTimer = () => {
         if (cancelled) return;
         setTheme(settings.theme);
         setAutoOpenPopup(settings.autoOpenPopupOnComplete);
+        setSoundEnabled(settings.soundEnabled !== false);
+        setSoundVolume(
+          Number.isFinite(settings.soundVolume)
+            ? settings.soundVolume
+            : DEFAULT_SOUND_VOLUME
+        );
+        setSoundPreset(settings.soundPreset || DEFAULT_SOUND_PRESET);
         applyTheme(settings.theme);
       } catch (error) {
         console.error('Failed to load settings:', error);
@@ -103,6 +122,13 @@ const PomodoroTimer = () => {
         if (!newSettings) return;
         setTheme(newSettings.theme || 'dark');
         setAutoOpenPopup(newSettings.autoOpenPopupOnComplete !== false);
+        setSoundEnabled(newSettings.soundEnabled !== false);
+        if (Number.isFinite(newSettings.soundVolume)) {
+          setSoundVolume(newSettings.soundVolume);
+        }
+        if (newSettings.soundPreset) {
+          setSoundPreset(newSettings.soundPreset);
+        }
         applyTheme(newSettings.theme || 'dark');
       }
     };
@@ -139,6 +165,15 @@ const PomodoroTimer = () => {
   }, []);
 
   useEffect(() => clearPendingDuration, [clearPendingDuration]);
+
+  const clearPendingVolume = useCallback(() => {
+    if (volumeDebounceRef.current) {
+      clearTimeout(volumeDebounceRef.current);
+      volumeDebounceRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => clearPendingVolume, [clearPendingVolume]);
 
   const sendSetDuration = useCallback((minutes) => {
     sendMessage({ action: 'setDuration', duration: minutes });
@@ -338,6 +373,48 @@ const PomodoroTimer = () => {
     await saveSettings({ autoOpenPopupOnComplete: next });
   }, [autoOpenPopup]);
 
+  // Play a short preview whenever the user changes a sound preference; the
+  // click/drag is the user gesture the Web Audio API requires.
+  const previewSound = useCallback(
+    (preset, volume) => {
+      if (!soundEnabled) return;
+      playSound(preset, volume);
+    },
+    [soundEnabled]
+  );
+
+  const toggleSound = useCallback(async () => {
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+    await saveSettings({ soundEnabled: next });
+    if (next) previewSound(soundPreset, soundVolume);
+  }, [soundEnabled, soundPreset, soundVolume, previewSound]);
+
+  const handlePresetChange = useCallback(
+    async (presetId) => {
+      setSoundPreset(presetId);
+      await saveSettings({ soundPreset: presetId });
+      previewSound(presetId, soundVolume);
+    },
+    [soundVolume, previewSound]
+  );
+
+  // Debounce so dragging the slider doesn't fire (or persist) a sound per pixel.
+  const handleVolumeChange = useCallback(
+    (event) => {
+      const value = Number(event.target.value);
+      setSoundVolume(value);
+
+      clearPendingVolume();
+      volumeDebounceRef.current = setTimeout(() => {
+        volumeDebounceRef.current = null;
+        saveSettings({ soundVolume: value });
+        if (soundEnabled) playSound(soundPreset, value);
+      }, 250);
+    },
+    [soundEnabled, soundPreset, clearPendingVolume]
+  );
+
   const totalSeconds = duration * 60;
   const progress = calculateProgress(timeRemaining, totalSeconds);
   const timerColor = getTimerProgressColor(progress);
@@ -449,6 +526,74 @@ const PomodoroTimer = () => {
         </div>
       </div>
 
+      <div className="sound-settings">
+        <button
+          type="button"
+          className="sound-settings-toggle"
+          onClick={() => setSoundPanelOpen((open) => !open)}
+          aria-expanded={soundPanelOpen}
+          aria-controls="sound-settings-panel"
+        >
+          <span className="sound-settings-title">Sound</span>
+          <span className="sound-settings-summary">
+            {soundEnabled ? getSoundPreset(soundPreset).label : 'Muted'}
+          </span>
+          <svg
+            className={`chevron ${soundPanelOpen ? 'open' : ''}`}
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+
+        {soundPanelOpen && (
+          <div className="sound-settings-panel" id="sound-settings-panel">
+            <div
+              className="sound-presets"
+              role="radiogroup"
+              aria-label="Completion sound"
+            >
+              {SOUND_PRESETS.map((preset) => (
+                <button
+                  key={preset.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={soundPreset === preset.id}
+                  className={`sound-preset ${soundPreset === preset.id ? 'active' : ''}`}
+                  onClick={() => handlePresetChange(preset.id)}
+                  disabled={!soundEnabled}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+
+            <label className="sound-volume">
+              <span className="sound-volume-label">Volume</span>
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step="0.05"
+                value={soundVolume}
+                onChange={handleVolumeChange}
+                disabled={!soundEnabled}
+                aria-label="Completion sound volume"
+              />
+              <span className="sound-volume-value">
+                {Math.round(soundVolume * 100)}%
+              </span>
+            </label>
+          </div>
+        )}
+      </div>
+
       <div className="pomodoro-footer">
         <div className="status">
           Status:{' '}
@@ -456,6 +601,42 @@ const PomodoroTimer = () => {
             {isRunning ? 'Running' : 'Stopped'}
           </span>
         </div>
+
+        <button
+          className="sound-toggle"
+          onClick={toggleSound}
+          aria-label={
+            soundEnabled ? 'Mute completion sound' : 'Unmute completion sound'
+          }
+          aria-pressed={soundEnabled}
+          title={`Completion sound: ${soundEnabled ? 'On' : 'Muted'}`}
+        >
+          <svg
+            className="icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            {soundEnabled ? (
+              <>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </>
+            ) : (
+              <>
+                <line x1="23" y1="9" x2="17" y2="15" />
+                <line x1="17" y1="9" x2="23" y2="15" />
+              </>
+            )}
+          </svg>
+          <span className="toggle-indicator">
+            {soundEnabled ? 'ON' : 'OFF'}
+          </span>
+        </button>
 
         <button
           className="theme-toggle"

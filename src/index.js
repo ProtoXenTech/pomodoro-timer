@@ -16,6 +16,8 @@ import {
 const ALARM_NAME = 'pomodoroTimer';
 // Ticks once a minute to refresh the toolbar badge while running.
 const BADGE_ALARM_NAME = 'pomodoroBadge';
+// Hidden document that owns the AudioContext for the completion sound.
+const OFFSCREEN_DOCUMENT_PATH = 'offscreen.html';
 
 // ---------- state helpers ----------
 
@@ -39,6 +41,79 @@ const clearAlarms = () => {
 const getSettings = async () => {
   const result = await chrome.storage[SETTINGS_STORAGE].get([SETTINGS_KEY]);
   return { ...DEFAULT_SETTINGS, ...(result[SETTINGS_KEY] || {}) };
+};
+
+// ---------- completion sound ----------
+
+// Cached create promise so concurrent calls cannot race into a second document.
+let creatingOffscreen = null;
+
+const ensureOffscreenDocument = async () => {
+  if (!chrome.offscreen || !chrome.offscreen.createDocument) return false;
+
+  const offscreenUrl = chrome.runtime.getURL(OFFSCREEN_DOCUMENT_PATH);
+  // getContexts is the supported way to detect an existing document
+  // (`offscreen.hasDocument` only landed in Chrome 150).
+  const contexts = await chrome.runtime.getContexts({
+    contextTypes: ['OFFSCREEN_DOCUMENT'],
+    documentUrls: [offscreenUrl],
+  });
+  if (contexts.length > 0) return true;
+
+  if (!creatingOffscreen) {
+    creatingOffscreen = chrome.offscreen
+      .createDocument({
+        url: OFFSCREEN_DOCUMENT_PATH,
+        reasons: ['AUDIO_PLAYBACK'],
+        justification: 'Play the Pomodoro completion sound.',
+      })
+      .finally(() => {
+        creatingOffscreen = null;
+      });
+  }
+
+  try {
+    await creatingOffscreen;
+    return true;
+  } catch (error) {
+    console.error('Failed to open offscreen document:', error);
+    return false;
+  }
+};
+
+// The offscreen listener may not be registered the instant createDocument
+// resolves, so a failed send is retried once.
+const sendOffscreenPlayback = async (preset, volume) => {
+  const message = {
+    target: 'offscreen',
+    type: 'PLAY_SOUND',
+    preset,
+    volume,
+  };
+
+  try {
+    return await chrome.runtime.sendMessage(message);
+  } catch (error) {
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    return chrome.runtime.sendMessage(message);
+  }
+};
+
+const playCompletionSound = async (settings) => {
+  if (settings.soundEnabled === false) return;
+
+  const preset = settings.soundPreset || DEFAULT_SETTINGS.soundPreset;
+  const volume = Number(settings.soundVolume ?? DEFAULT_SETTINGS.soundVolume);
+  if (!(volume > 0)) return;
+
+  try {
+    if (!(await ensureOffscreenDocument())) return;
+    // The notification and badge already signal completion, so a playback
+    // failure is logged rather than surfaced.
+    await sendOffscreenPlayback(preset, volume);
+  } catch (error) {
+    console.error('Failed to play completion sound:', error);
+  }
 };
 
 // ---------- timer operations ----------
@@ -114,6 +189,8 @@ const completeTimer = async () => {
     });
 
     const settings = await getSettings();
+    await playCompletionSound(settings);
+
     if (settings.autoOpenPopupOnComplete !== false && chrome.action.openPopup) {
       // Needs Chrome 127+; silently no-op on older versions.
       chrome.action.openPopup().catch(() => {});

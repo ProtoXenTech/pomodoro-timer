@@ -1,4 +1,5 @@
 import { getTimerProgressColor } from './themeColors';
+import { DEFAULT_SOUND_PRESET, DEFAULT_SOUND_VOLUME } from './sound';
 
 // Storage keys and backends.
 // Timer state changes frequently, so it lives in `local`.
@@ -22,6 +23,9 @@ export const DEFAULT_STATE = {
 export const DEFAULT_SETTINGS = {
   autoOpenPopupOnComplete: true,
   theme: 'dark',
+  soundEnabled: true,
+  soundVolume: DEFAULT_SOUND_VOLUME,
+  soundPreset: DEFAULT_SOUND_PRESET,
 };
 
 export const clampDuration = (minutes) =>

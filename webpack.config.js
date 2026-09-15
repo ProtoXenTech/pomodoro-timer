@@ -9,6 +9,7 @@ module.exports = (env, argv = {}) => {
     entry: {
       popup: './src/popup.js',
       index: './src/index.js',
+      offscreen: './src/offscreen/offscreen.js',
     },
     output: {
       path: path.resolve(__dirname, 'dist'),
@@ -49,6 +50,11 @@ module.exports = (env, argv = {}) => {
         template: './src/popup.html',
         filename: 'popup.html',
         chunks: ['popup'],
+      }),
+      new HtmlWebpackPlugin({
+        template: './src/offscreen/offscreen.html',
+        filename: 'offscreen.html',
+        chunks: ['offscreen'],
       }),
       new CopyWebpackPlugin({
         patterns: [
