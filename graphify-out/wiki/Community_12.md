@@ -1,16 +1,17 @@
 # Community 12
 
-> 9 nodes · cohesion 0.22
+> 10 nodes · cohesion 0.20
 
 ## Key Concepts
 
-- **🍅 Pomodoro Timer** (11 connections) — `README.md`
+- **🍅 Pomodoro Timer** (12 connections) — `README.md`
 - **🛠️ Architecture & Under the Hood** (1 connections) — `README.md`
 - **📦 Chrome Web Store Submission** (1 connections) — `README.md`
 - **⌨️ Keyboard Shortcuts** (1 connections) — `README.md`
 - **📄 License** (1 connections) — `README.md`
 - **📖 Overview** (1 connections) — `README.md`
 - **🔒 Privacy & Permissions** (1 connections) — `README.md`
+- **📥 Quick Download & Installation (No Build Required)** (1 connections) — `README.md`
 - **📂 Repository Structure** (1 connections) — `README.md`
 - **📸 Screenshots** (1 connections) — `README.md`
 
@@ -26,7 +27,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

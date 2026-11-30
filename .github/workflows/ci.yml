@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - dev
+      - main
+    paths-ignore:
+      - '**.md'
+      - 'assets/**'
+      - 'store-assets/**'
+  pull_request:
+    branches:
+      - dev
+      - main
+
+jobs:
+  validate:
+    name: Lint, Test & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Lint Codebase
+        run: npm run lint
+
+      - name: Run Unit Tests
+        run: npm test
+
+      - name: Build Extension & Package
+        run: npm run build
+
+      - name: Upload Unpacked Extension Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pomodoro-timer-unpacked
+          path: extension/
+          retention-days: 7
+
+      - name: Upload Release ZIP Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pomodoro-timer-zip
+          path: pomodoro-timer-*.zip
+          retention-days: 14

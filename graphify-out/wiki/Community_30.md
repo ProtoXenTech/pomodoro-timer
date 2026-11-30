@@ -1,16 +1,18 @@
 # Community 30
 
-> 2 nodes · cohesion 1.00
+> 4 nodes · cohesion 0.50
 
 ## Key Concepts
 
-- **sass@^1.97.2** (2 connections) — `package.json`
-- **sass** (2 connections) — `package.json`
+- **dependencies** (3 connections) — `package.json`
+- **react-dom** (3 connections) — `package.json`
+- **react@^18.2.0** (2 connections) — `package.json`
+- **react-dom@^18.2.0** (2 connections) — `package.json`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 31](Community_31.md) (1 shared connections)
+- [Community 31](Community_31.md) (2 shared connections)
+- [PomodoroTimer.jsx](PomodoroTimer.jsx.md) (2 shared connections)
 
 ## Source Files
 
@@ -18,7 +20,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

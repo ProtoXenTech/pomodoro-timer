@@ -1,25 +1,25 @@
 # Community 39
 
-> 3 nodes · cohesion 0.67
+> 2 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- **an()** (3 connections) — `extension/popup.js`
-- **t()** (3 connections) — `extension/popup.js`
-- **nn()** (2 connections) — `extension/popup.js`
+- **sass-loader@^16.0.6** (2 connections) — `package.json`
+- **sass-loader** (2 connections) — `package.json`
 
 ## Relationships
 
-- [Community 15](Community_15.md) (2 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 31](Community_31.md) (1 shared connections)
 
 ## Source Files
 
-- `extension/popup.js`
+- `package.json`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

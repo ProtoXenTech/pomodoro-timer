@@ -6,18 +6,46 @@
   <strong>Stay in flow with an interactive circular focus clock, synthesized audio alerts, and zero distractions.</strong>
 </p>
 
+[![Latest Release](https://img.shields.io/github/v/release/ProtoXenTech/pomodoro-timer?style=flat-square&color=16a34a&label=Release)](https://github.com/ProtoXenTech/pomodoro-timer/releases/latest)
+[![CI Pipeline](https://img.shields.io/github/actions/workflow/status/ProtoXenTech/pomodoro-timer/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/ProtoXenTech/pomodoro-timer/actions)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-38bdf8?style=flat-square&logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/mv3/intro/)
 [![React 18](https://img.shields.io/badge/React-18.2-61dafb?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![Webpack 5](https://img.shields.io/badge/Webpack-5.88-8dd6f9?style=flat-square&logo=webpack&logoColor=black)](https://webpack.js.org/)
 [![Chrome 116+](https://img.shields.io/badge/Chrome-116%2B-4ade80?style=flat-square&logo=googlechrome&logoColor=white)](https://google.com/chrome)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f43f5e?style=flat-square)](LICENSE)
-[![Zero Telemetry](https://img.shields.io/badge/Privacy-100%25%20Offline-10b981?style=flat-square)](PRIVACY_POLICY.md)
+[![Zero Telemetry](https://img.shields.io/badge/Privacy-100%25%20Offline-10b981?style=flat-square)](PRIVACY.md)
 
 <br />
+
+<a href="https://github.com/ProtoXenTech/pomodoro-timer/releases/latest">
+  <img src="https://img.shields.io/badge/⚡_Download_Extension_ZIP-v1.0.0-16a34a?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Download Release ZIP" height="36" />
+</a>
+
+<br /><br />
 
 <img src="assets/banner.png" alt="Pomodoro Timer Hero Banner" width="100%" />
 
 </div>
+
+---
+
+## 📥 Quick Download & Installation (No Build Required)
+
+For end users who just want to install the extension directly in Google Chrome, Brave, Edge, or any Chromium browser:
+
+1. **Download the ZIP Package**:
+   - Download the latest **[`pomodoro-timer-v1.0.0.zip`](https://github.com/ProtoXenTech/pomodoro-timer/releases/latest)** directly from our [Releases Page](https://github.com/ProtoXenTech/pomodoro-timer/releases/latest).
+2. **Extract the ZIP Archive**:
+   - Unzip the downloaded archive to a permanent folder on your computer (e.g. `Downloads/pomodoro-timer`).
+3. **Load in Chrome**:
+   - In Chrome, open `chrome://extensions/` in the address bar.
+   - Toggle **Developer mode** on (top-right switch).
+   - Click **Load unpacked** (top-left button).
+   - Select the unzipped folder containing `manifest.json`.
+4. **Pin to Toolbar**:
+   - Click the puzzle icon in Chrome's top bar and pin **Pomodoro Timer** for 1-click access!
+
+---
 
 ---
 
