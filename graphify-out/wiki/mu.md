@@ -1,4 +1,4 @@
-# gu()
+# mu()
 
 > God node · 21 connections · `extension/popup.js`
 
@@ -7,23 +7,23 @@
 ## Connections by Relation
 
 ### calls
-- [l()](l.md) `EXTRACTED`
-- ss() `EXTRACTED`
+- [o()](o.md) `EXTRACTED`
+- [ss()](ss.md) `EXTRACTED`
 - ks() `EXTRACTED`
 - bt() `EXTRACTED`
 - hu() `EXTRACTED`
+- me() `EXTRACTED`
+- zi() `EXTRACTED`
+- oe() `EXTRACTED`
 - he() `EXTRACTED`
 - ne() `EXTRACTED`
-- zi() `EXTRACTED`
-- mu() `EXTRACTED`
+- gu() `EXTRACTED`
 - nu() `EXTRACTED`
 - y() `EXTRACTED`
-- Z() `EXTRACTED`
-- de() `EXTRACTED`
+- fe() `EXTRACTED`
 - tu() `EXTRACTED`
 - X() `EXTRACTED`
-- ge() `EXTRACTED`
-- le() `EXTRACTED`
+- Z() `EXTRACTED`
 - ye() `EXTRACTED`
 - ku() `EXTRACTED`
 - pu() `EXTRACTED`

@@ -1,29 +1,29 @@
-# Hr()
+# $r()
 
 > God node · 21 connections · `extension/popup.js`
 
-**Community:** [Community 20](Community_20.md)
+**Community:** [Community 25](Community_25.md)
 
 ## Connections by Relation
 
 ### calls
-- ba() `EXTRACTED`
-- be() `EXTRACTED`
-- u() `EXTRACTED`
 - Qt() `EXTRACTED`
+- gr() `EXTRACTED`
+- u() `EXTRACTED`
+- me() `EXTRACTED`
 - Qr() `EXTRACTED`
 - we() `EXTRACTED`
+- Be() `EXTRACTED`
 - oe() `EXTRACTED`
 - kr() `EXTRACTED`
-- Me() `EXTRACTED`
+- va() `EXTRACTED`
 - ar() `EXTRACTED`
 - Wn() `EXTRACTED`
 - ee() `EXTRACTED`
-- Gr() `EXTRACTED`
 - ka() `EXTRACTED`
 - wr() `EXTRACTED`
 - en() `EXTRACTED`
-- Hn() `EXTRACTED`
+- $n() `EXTRACTED`
 - tn() `EXTRACTED`
 - Un() `EXTRACTED`
 - Vn() `EXTRACTED`

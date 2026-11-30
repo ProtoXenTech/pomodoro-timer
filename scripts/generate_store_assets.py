@@ -36,7 +36,12 @@ def get_font(size, bold=False):
 def create_html(mode='dark', time_str='25:00', progress=1.0, is_running=False, active_preset=25, custom_val='', sound_open=False, sound_preset='chime', sound_vol=70, theme='dark'):
     circumference = 2 * 3.14159265 * 100
     offset = circumference * (1 - progress)
-    timer_color = '#4ade80' if progress > 0.5 else ('#fbbf24' if progress > 0.2 else '#f87171')
+    if theme == 'light':
+        timer_color = '#16a34a' if progress > 0.5 else ('#d97706' if progress > 0.2 else '#dc2626')
+        track_color = 'rgba(15, 23, 42, 0.1)'
+    else:
+        timer_color = '#4ade80' if progress > 0.5 else ('#fbbf24' if progress > 0.2 else '#f87171')
+        track_color = 'rgba(255, 255, 255, 0.1)'
     
     presets_html = ''
     for p in [5, 15, 25, 45, 60]:
@@ -105,7 +110,7 @@ def create_html(mode='dark', time_str='25:00', progress=1.0, is_running=False, a
     </div>
     <div class="timer-display">
       <svg width="220" height="220" viewBox="0 0 220 220" class="timer-svg">
-        <circle cx="110" cy="110" r="100" fill="none" stroke="rgba(255, 255, 255, 0.1)" stroke-width="8"></circle>
+        <circle cx="110" cy="110" r="100" fill="none" stroke="{track_color}" stroke-width="8" class="dial-track"></circle>
         <circle cx="110" cy="110" r="100" fill="none" stroke="{timer_color}" stroke-width="8"
                 stroke-dasharray="{circumference}" stroke-dashoffset="{offset}" stroke-linecap="round"
                 transform="rotate(-90 110 110)" class="progress-circle"></circle>

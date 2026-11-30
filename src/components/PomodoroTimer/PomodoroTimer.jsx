@@ -423,7 +423,7 @@ const PomodoroTimer = () => {
 
   const totalSeconds = duration * 60;
   const progress = calculateProgress(timeRemaining, totalSeconds);
-  const timerColor = getTimerProgressColor(progress);
+  const timerColor = getTimerProgressColor(progress, theme);
   const themeColors = getThemeColors(theme);
   const formattedTime = formatTime(timeRemaining);
 
@@ -456,8 +456,9 @@ const PomodoroTimer = () => {
             cy="110"
             r="100"
             fill="none"
-            stroke="rgba(255, 255, 255, 0.1)"
+            stroke={themeColors.DIAL_TRACK}
             strokeWidth="8"
+            className="dial-track"
           />
           <circle
             cx="110"
@@ -480,7 +481,11 @@ const PomodoroTimer = () => {
             fontSize={theme === 'light' ? '32' : '28'}
             fontWeight="bold"
             fill={themeColors.PRIMARY}
-            style={{ textShadow: themeColors.TEXT_SHADOW }}
+            style={
+              themeColors.TEXT_SHADOW && themeColors.TEXT_SHADOW !== 'none'
+                ? { textShadow: themeColors.TEXT_SHADOW }
+                : undefined
+            }
           >
             {formattedTime}
           </text>

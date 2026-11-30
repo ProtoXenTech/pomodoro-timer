@@ -1,41 +1,25 @@
 # Community 27
 
-> 9 nodes · cohesion 0.25
+> 2 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- **ws()** (14 connections) — `extension/popup.js`
-- **A()** (12 connections) — `extension/popup.js`
-- **u()** (9 connections) — `extension/popup.js`
-- **au()** (4 connections) — `extension/popup.js`
-- **hs()** (4 connections) — `extension/popup.js`
-- **tu()** (4 connections) — `extension/popup.js`
-- **V()** (4 connections) — `extension/popup.js`
-- **Da()** (3 connections) — `extension/popup.js`
-- **Ei()** (3 connections) — `extension/popup.js`
+- **css-loader@^6.8.0** (2 connections) — `package.json`
+- **css-loader** (2 connections) — `package.json`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (13 shared connections)
-- [Community 15](Community_15.md) (10 shared connections)
-- [Community 33](Community_33.md) (2 shared connections)
-- [Community 22](Community_22.md) (2 shared connections)
-- [Community 21](Community_21.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 30](Community_30.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 31](Community_31.md) (1 shared connections)
 
 ## Source Files
 
-- `extension/popup.js`
+- `package.json`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (91%)
-- INFERRED: 4 (9%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

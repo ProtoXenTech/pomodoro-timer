@@ -1,40 +1,40 @@
-# l()
+# o()
 
 > God node · 49 connections · `extension/popup.js`
 
-**Community:** [Community 33](Community_33.md)
+**Community:** [Community 20](Community_20.md)
 
 ## Connections by Relation
 
 ### calls
-- [l()](l.md) `EXTRACTED`
+- [o()](o.md) `EXTRACTED`
 - [Qi()](Qi.md) `EXTRACTED`
-- [ds()](ds.md) `EXTRACTED`
-- [gu()](gu.md) `EXTRACTED`
+- [ko()](ko.md) `EXTRACTED`
+- [fs()](fs.md) `EXTRACTED`
 - [rs()](rs.md) `EXTRACTED`
-- [ts()](ts.md) `EXTRACTED`
+- [mu()](mu.md) `EXTRACTED`
+- di() `EXTRACTED`
 - ns() `EXTRACTED`
 - ks() `EXTRACTED`
 - is() `EXTRACTED`
-- Di() `EXTRACTED`
+- ms() `EXTRACTED`
 - ws() `EXTRACTED`
-- go() `EXTRACTED`
+- ts() `EXTRACTED`
+- fo() `EXTRACTED`
 - h() `EXTRACTED`
-- yo() `EXTRACTED`
-- be() `EXTRACTED`
-- fl() `EXTRACTED`
-- gs() `EXTRACTED`
+- yl() `EXTRACTED`
+- gl() `EXTRACTED`
+- hi() `EXTRACTED`
 - hu() `EXTRACTED`
-- eo() `EXTRACTED`
-- us() `EXTRACTED`
+- me() `EXTRACTED`
 - *…and 23 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains
 - [551()](551.md) `EXTRACTED`
 
 ### indirect_call
-- _i() `INFERRED`
-- mr() `INFERRED`
+- I() `INFERRED`
+- ft() `INFERRED`
 - wi() `INFERRED`
 - Qr() `INFERRED`
 

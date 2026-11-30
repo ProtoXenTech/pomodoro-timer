@@ -1,41 +1,40 @@
-# yl()
+# ko()
 
-> God node · 29 connections · `extension/popup.js`
+> God node · 28 connections · `extension/popup.js`
 
 **Community:** [Community 18](Community_18.md)
 
 ## Connections by Relation
 
 ### calls
-- [ds()](ds.md) `EXTRACTED`
+- [o()](o.md) `EXTRACTED`
+- [Qi()](Qi.md) `EXTRACTED`
+- [fs()](fs.md) `EXTRACTED`
 - [rs()](rs.md) `EXTRACTED`
-- is() `EXTRACTED`
-- A() `EXTRACTED`
-- ca() `EXTRACTED`
+- ds() `EXTRACTED`
+- I() `EXTRACTED`
 - ls() `EXTRACTED`
+- vo() `EXTRACTED`
 - te() `EXTRACTED`
-- vl() `EXTRACTED`
-- zi() `EXTRACTED`
-- F() `EXTRACTED`
-- bl() `EXTRACTED`
-- hl() `EXTRACTED`
-- ue() `EXTRACTED`
+- yo() `EXTRACTED`
+- zo() `EXTRACTED`
+- bo() `EXTRACTED`
 
 ### contains
 - [551()](551.md) `EXTRACTED`
-- d() `EXTRACTED`
-- m() `EXTRACTED`
+- f() `EXTRACTED`
+- g() `EXTRACTED`
 - p() `EXTRACTED`
 - h() `EXTRACTED`
-- g() `EXTRACTED`
+- m() `EXTRACTED`
 - s() `EXTRACTED`
 - a() `EXTRACTED`
-- f() `EXTRACTED`
+- d() `EXTRACTED`
 - c() `EXTRACTED`
 - u() `EXTRACTED`
 - n() `EXTRACTED`
 - t() `EXTRACTED`
-- o() `EXTRACTED`
+- l() `EXTRACTED`
 - r() `EXTRACTED`
 - i() `EXTRACTED`
 

@@ -1,39 +1,39 @@
 # Community 11
 
-> 35 nodes · cohesion 0.11
+> 34 nodes · cohesion 0.10
 
 ## Key Concepts
 
-- **background.js** (16 connections) — `extension/background.js`
-- **o()** (12 connections) — `extension/background.js`
-- **i()** (11 connections) — `extension/background.js`
-- **a()** (8 connections) — `extension/background.js`
-- **E()** (8 connections) — `extension/background.js`
-- **T()** (7 connections) — `extension/background.js`
-- **f()** (6 connections) — `extension/background.js`
-- **a()** (5 connections) — `extension/background.js`
-- **c()** (5 connections) — `extension/background.js`
-- **a()** (5 connections) — `extension/background.js`
-- **u()** (5 connections) — `extension/background.js`
-- **m()** (5 connections) — `extension/background.js`
-- **y()** (4 connections) — `extension/background.js`
+- **background.js** (15 connections) — `extension/background.js`
+- **c()** (8 connections) — `extension/background.js`
+- **D()** (7 connections) — `extension/background.js`
+- **s()** (7 connections) — `extension/background.js`
+- **x()** (7 connections) — `extension/background.js`
+- **h()** (4 connections) — `extension/background.js`
+- **f()** (4 connections) — `extension/background.js`
 - **l()** (4 connections) — `extension/background.js`
-- **P()** (4 connections) — `extension/background.js`
-- **s()** (4 connections) — `extension/background.js`
-- **c()** (3 connections) — `extension/background.js`
-- **D()** (3 connections) — `extension/background.js`
-- **u()** (3 connections) — `extension/background.js`
-- **M()** (3 connections) — `extension/background.js`
+- **p()** (4 connections) — `extension/background.js`
+- **u()** (4 connections) — `extension/background.js`
+- **m()** (4 connections) — `extension/background.js`
+- **A()** (3 connections) — `extension/background.js`
 - **i()** (3 connections) — `extension/background.js`
+- **G()** (3 connections) — `extension/background.js`
+- **a()** (3 connections) — `extension/background.js`
 - **u()** (3 connections) — `extension/background.js`
-- **x()** (3 connections) — `extension/background.js`
+- **h()** (3 connections) — `extension/background.js`
+- **a()** (3 connections) — `extension/background.js`
+- **u()** (3 connections) — `extension/background.js`
+- **T()** (3 connections) — `extension/background.js`
+- **i()** (3 connections) — `extension/background.js`
 - **l()** (2 connections) — `extension/background.js`
-- **k()** (2 connections) — `extension/background.js`
-- *... and 10 more nodes in this community*
+- **E()** (2 connections) — `extension/background.js`
+- **m()** (2 connections) — `extension/background.js`
+- **R()** (2 connections) — `extension/background.js`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (2 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
@@ -41,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 47 (64%)
-- INFERRED: 27 (36%)
+- EXTRACTED: 41 (71%)
+- INFERRED: 17 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # n()
 
-> God node · 29 connections · `extension/popup.js`
+> God node · 28 connections · `extension/popup.js`
 
 **Community:** [Community 2](Community_2.md)
 
@@ -8,11 +8,11 @@
 
 ### calls
 - [551()](551.md) `EXTRACTED`
-- ji() `EXTRACTED`
 - zi() `EXTRACTED`
-- ho() `EXTRACTED`
-- no() `EXTRACTED`
+- hl() `EXTRACTED`
+- ji() `EXTRACTED`
 - s() `EXTRACTED`
+- Nl() `EXTRACTED`
 - ri() `EXTRACTED`
 - ee() `EXTRACTED`
 - k() `EXTRACTED`
@@ -31,14 +31,13 @@
 - ks() `INFERRED`
 - xs() `INFERRED`
 - i() `INFERRED`
-- mr() `INFERRED`
 - Qr() `INFERRED`
-- z() `INFERRED`
+- T() `INFERRED`
+- vt() `INFERRED`
+- bi() `INFERRED`
 - ne() `INFERRED`
-- s() `INFERRED`
-- ii() `INFERRED`
-- il() `INFERRED`
 - ys() `INFERRED`
+- ii() `INFERRED`
 - C() `INFERRED`
 
 ---

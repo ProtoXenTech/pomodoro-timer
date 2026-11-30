@@ -1,40 +1,40 @@
 # Qi()
 
-> God node · 43 connections · `extension/popup.js`
+> God node · 41 connections · `extension/popup.js`
 
 **Community:** [Community 21](Community_21.md)
 
 ## Connections by Relation
 
 ### calls
-- [l()](l.md) `EXTRACTED`
+- [o()](o.md) `EXTRACTED`
+- [ko()](ko.md) `EXTRACTED`
+- I() `EXTRACTED`
 - A() `EXTRACTED`
 - ca() `EXTRACTED`
-- ms() `EXTRACTED`
-- be() `EXTRACTED`
+- fo() `EXTRACTED`
 - cs() `EXTRACTED`
-- fl() `EXTRACTED`
-- ls() `EXTRACTED`
+- jo() `EXTRACTED`
 - wi() `EXTRACTED`
-- eo() `EXTRACTED`
-- H() `EXTRACTED`
-- he() `EXTRACTED`
 - Ma() `EXTRACTED`
-- ne() `EXTRACTED`
-- oe() `EXTRACTED`
 - tl() `EXTRACTED`
-- zl() `EXTRACTED`
-- dl() `EXTRACTED`
-- no() `EXTRACTED`
+- he() `EXTRACTED`
+- ne() `EXTRACTED`
+- po() `EXTRACTED`
+- rl() `EXTRACTED`
+- gs() `EXTRACTED`
+- os() `EXTRACTED`
+- y() `EXTRACTED`
+- ys() `EXTRACTED`
 - ae() `EXTRACTED`
-- *…and 18 more `calls` connection(s) not listed (lowest-degree first to go)*
+- *…and 16 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains
 - [551()](551.md) `EXTRACTED`
 
 ### indirect_call
 - [n()](n.md) `INFERRED`
-- o() `INFERRED`
+- l() `INFERRED`
 - u() `INFERRED`
 - s() `INFERRED`
 
