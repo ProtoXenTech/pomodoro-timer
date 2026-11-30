@@ -1,6 +1,6 @@
 # PomodoroTimer.jsx
 
-> 31 nodes · cohesion 0.15
+> 32 nodes · cohesion 0.15
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **PomodoroTimer()** (16 connections) — `src/components/PomodoroTimer/PomodoroTimer.jsx`
 - **sound.js** (12 connections) — `src/utils/sound.js`
 - **playSound()** (8 connections) — `src/utils/sound.js`
+- **loadTimerState()** (7 connections) — `src/utils/timerUtils.js`
 - **getTimerProgressColor()** (5 connections) — `src/utils/themeColors.js`
 - **clampDuration()** (5 connections) — `src/utils/timerUtils.js`
 - **themeColors.js** (5 connections) — `src/utils/themeColors.js`
@@ -19,6 +20,7 @@
 - **calculateProgress()** (3 connections) — `src/utils/timerUtils.js`
 - **calculateTimeFromAngle()** (3 connections) — `src/utils/timerUtils.js`
 - **formatTime()** (3 connections) — `src/utils/timerUtils.js`
+- **normalizeState()** (3 connections) — `src/utils/timerUtils.js`
 - **DEFAULT_SOUND_PRESET** (3 connections) — `src/utils/sound.js`
 - **DEFAULT_SOUND_VOLUME** (3 connections) — `src/utils/sound.js`
 - **SETTINGS_KEY** (3 connections) — `src/utils/timerUtils.js`
@@ -27,9 +29,7 @@
 - **clampVolume()** (2 connections) — `src/utils/sound.js`
 - **getAudioContext()** (2 connections) — `src/utils/sound.js`
 - **noteToFrequency()** (2 connections) — `src/utils/sound.js`
-- **offscreen.js** (2 connections) — `src/offscreen/offscreen.js`
-- **SOUND_PRESETS** (2 connections) — `src/utils/sound.js`
-- *... and 6 more nodes in this community*
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
@@ -46,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 93 (100%)
+- EXTRACTED: 97 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

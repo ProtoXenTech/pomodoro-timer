@@ -1,10 +1,12 @@
-# Graph Report - pomodoro-timer  (2026-11-29)
+# Graph Report - pomodoro-timer  (2026-11-30)
 
 ## Corpus Check
-- cluster-only mode — file stats not available
+- 19 files · ~10,030 words
+- Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 6 file(s) not represented in the graph (top: (none) 5, .scss 1)
 
 ## Summary
-- 150 nodes · 268 edges · 25 communities (9 shown, 16 thin omitted)
+- 211 nodes · 329 edges · 16 communities (13 shown, 3 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
@@ -20,35 +22,26 @@
 - react
 - webpack.config.js
 - package.json
-- devDependencies
+- Chrome Web Store — Store Listing & Metadata
 - scripts
 - author
-- @babel/core@^7.23.0
-- babel-eslint@^10.1.0
-- babel-loader@^9.1.0
-- @babel/preset-env@^7.23.0
-- @babel/preset-react@^7.22.0
-- eslint-config-react@^1.1.7
-- eslint-plugin-react@^7.37.5
-- eslint-plugin-react-hooks@^4.6.2
-- prettier@^3.0.0
-- sass@^1.97.2
-- sass-loader@^16.0.6
-- style-loader@^3.3.0
-- webpack@^5.88.0
-- webpack-cli@^5.1.0
+- 🚀 Step-by-Step Submission Walkthrough
+- generate_store_assets.py
+- Privacy Policy for Pomodoro Timer
+- 🍅 Pomodoro Timer
+- AGENTS.md — pomodoro-timer
 
 ## God Nodes (most connected - your core abstractions)
 1. `PomodoroTimer()` - 16 edges
-2. `updateBadge()` - 10 edges
-3. `playSound()` - 8 edges
+2. `scripts` - 11 edges
+3. `updateBadge()` - 10 edges
 4. `completeTimer()` - 8 edges
-5. `getRemainingSeconds()` - 8 edges
-6. `clearAlarms()` - 7 edges
+5. `playSound()` - 8 edges
+6. `getRemainingSeconds()` - 8 edges
 7. `getState()` - 7 edges
-8. `initializeTimer()` - 7 edges
-9. `setState()` - 7 edges
-10. `loadTimerState()` - 7 edges
+8. `setState()` - 7 edges
+9. `clearAlarms()` - 7 edges
+10. `initializeTimer()` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `PomodoroTimer()` --calls--> `getRemainingSeconds()`  [EXTRACTED]
@@ -57,65 +50,81 @@
   src/components/PomodoroTimer/PomodoroTimer.jsx → src/utils/timerUtils.js
 - `Popup()` --calls--> `PomodoroTimer()`  [EXTRACTED]
   src/components/Popup/Popup.jsx → src/components/PomodoroTimer/PomodoroTimer.jsx
-- `updateBadge()` --calls--> `getTimerProgressColor()`  [EXTRACTED]
-  src/utils/timerUtils.js → src/utils/themeColors.js
 - `setDuration()` --calls--> `clampDuration()`  [EXTRACTED]
   src/index.js → src/utils/timerUtils.js
+- `updateBadge()` --calls--> `getTimerProgressColor()`  [EXTRACTED]
+  src/utils/timerUtils.js → src/utils/themeColors.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (25 total, 16 thin omitted)
+## Communities (16 total, 3 thin omitted)
 
 ### Community 0 - "PomodoroTimer.jsx"
-Cohesion: 0.13
-Nodes (29): PomodoroTimer(), sendMessage(), clampVolume(), DEFAULT_SOUND_PRESET, DEFAULT_SOUND_VOLUME, getAudioContext(), getSoundPreset(), noteToFrequency() (+21 more)
+Cohesion: 0.15
+Nodes (26): PomodoroTimer(), sendMessage(), clampVolume(), DEFAULT_SOUND_PRESET, DEFAULT_SOUND_VOLUME, getAudioContext(), getSoundPreset(), noteToFrequency() (+18 more)
 
 ### Community 1 - "manifest.json"
-Cohesion: 0.09
-Nodes (22): action, default_icon, default_popup, default_title, background, service_worker, 128, 16 (+14 more)
+Cohesion: 0.08
+Nodes (23): action, default_icon, default_popup, default_title, background, service_worker, 128, 16 (+15 more)
 
 ### Community 2 - "index.js"
-Cohesion: 0.27
-Nodes (19): clearAlarms(), completeTimer(), ensureOffscreenDocument(), getSettings(), getState(), initializeTimer(), pauseTimer(), playCompletionSound() (+11 more)
+Cohesion: 0.21
+Nodes (22): clearAlarms(), completeTimer(), ensureOffscreenDocument(), getSettings(), getState(), initializeTimer(), pauseTimer(), playCompletionSound() (+14 more)
 
 ### Community 3 - "react"
 Cohesion: 0.31
 Nodes (7): dependencies, react@^18.2.0, react-dom@^18.2.0, react, react-dom, Popup(), root
 
 ### Community 4 - "webpack.config.js"
-Cohesion: 0.22
-Nodes (7): copy-webpack-plugin@^11.0.0, html-webpack-plugin@^5.5.0, copy-webpack-plugin, html-webpack-plugin, CopyWebpackPlugin, HtmlWebpackPlugin, path
+Cohesion: 0.40
+Nodes (3): CopyWebpackPlugin, HtmlWebpackPlugin, path
 
 ### Community 5 - "package.json"
-Cohesion: 0.29
-Nodes (6): description, keywords, license, main, name, version
+Cohesion: 0.06
+Nodes (45): description, devDependencies, @babel/core@^7.23.0, babel-eslint@^10.1.0, @babel/eslint-parser@^7.28.5, babel-loader@^9.1.0, @babel/preset-env@^7.23.0, @babel/preset-react@^7.22.0 (+37 more)
 
-### Community 6 - "devDependencies"
-Cohesion: 0.29
-Nodes (7): devDependencies, @babel/eslint-parser@^7.28.5, css-loader@^6.8.0, eslint@^8.50.0, @babel/eslint-parser, css-loader, eslint
+### Community 6 - "Chrome Web Store — Store Listing & Metadata"
+Cohesion: 0.14
+Nodes (13): 1. Product Details, 2. Detailed Description (Formatted for Web Store), 3. Visual Assets Upload Checklist, 4. Privacy Practices Tab (Copy & Paste for CWS Review), 5. Distribution Settings, Category, Chrome Web Store — Store Listing & Metadata, Data Usage Declarations (Checkboxes) (+5 more)
 
 ### Community 7 - "scripts"
-Cohesion: 0.33
-Nodes (6): scripts, build, format, lint, lint:fix, start
+Cohesion: 0.18
+Nodes (11): scripts, build, format, generate:assets, graphify:check, graphify:update, graphify:wiki, lint (+3 more)
 
 ### Community 8 - "author"
 Cohesion: 0.50
 Nodes (4): author, email, name, url
 
+### Community 9 - "🚀 Step-by-Step Submission Walkthrough"
+Cohesion: 0.18
+Nodes (10): Chrome Web Store — Gold Standard Submission Guide, 📋 Prerequisites Checklist, Step 1: Open Chrome Developer Dashboard, Step 2: Upload the Extension Package, Step 3: Fill in Store Listing Details, Step 4: Complete the Privacy Practices Tab, Step 5: Distribution & Pricing, Step 6: Submit for Review (+2 more)
+
+### Community 10 - "generate_store_assets.py"
+Cohesion: 0.29
+Nodes (5): add_glow(), create_gradient_bg(), generate_marquee_tile(), generate_small_tile(), get_font()
+
+### Community 11 - "Privacy Policy for Pomodoro Timer"
+Cohesion: 0.25
+Nodes (7): 1. Zero Data Collection, 2. Local Storage and Sync Usage, 3. Extension Permissions & Justifications, 4. Third-Party Services, 5. Changes to This Privacy Policy, 6. Contact Us, Privacy Policy for Pomodoro Timer
+
+### Community 12 - "🍅 Pomodoro Timer"
+Cohesion: 0.25
+Nodes (7): 🔔 Completion sound, Development, 🚀 Getting Started, ⏱ How it works, 📄 License, 🍅 Pomodoro Timer, 🛠 Tech Stack
+
 ## Knowledge Gaps
-- **16 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `PomodoroTimer.jsx`, `package.json`?**
-  _High betweenness centrality (0.342) - this node is a cross-community bridge._
-- **Should `PomodoroTimer.jsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.13012477718360071 - nodes in this community are weakly interconnected._
-- **Why does `devDependencies` connect `devDependencies` to `webpack.config.js`, `package.json`, `@babel/core@^7.23.0`, `babel-eslint@^10.1.0`, `babel-loader@^9.1.0`, `@babel/preset-env@^7.23.0`, `@babel/preset-react@^7.22.0`, `eslint-config-react@^1.1.7`, `eslint-plugin-react@^7.37.5`, `eslint-plugin-react-hooks@^4.6.2`, `prettier@^3.0.0`, `sass@^1.97.2`, `sass-loader@^16.0.6`, `style-loader@^3.3.0`, `webpack@^5.88.0`, `webpack-cli@^5.1.0`?**
-  _High betweenness centrality (0.111) - this node is a cross-community bridge._
+  _High betweenness centrality (0.185) - this node is a cross-community bridge._
 - **Should `manifest.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08333333333333333 - nodes in this community are weakly interconnected._
 - **Why does `scripts` connect `scripts` to `package.json`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._
+- **Should `package.json` be split into smaller, more focused modules?**
+  _Cohesion score 0.06183574879227053 - nodes in this community are weakly interconnected._
+- **Should `Chrome Web Store — Store Listing & Metadata` be split into smaller, more focused modules?**
+  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._

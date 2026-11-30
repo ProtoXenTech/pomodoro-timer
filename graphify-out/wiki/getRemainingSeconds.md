@@ -8,8 +8,8 @@
 
 ### calls
 - [PomodoroTimer()](PomodoroTimer.md) `EXTRACTED`
-- [initializeTimer()](initializeTimer.md) `EXTRACTED`
-- loadTimerState() `EXTRACTED`
+- initializeTimer() `EXTRACTED`
+- [loadTimerState()](loadTimerState.md) `EXTRACTED`
 - pauseTimer() `EXTRACTED`
 - refreshBadge() `EXTRACTED`
 

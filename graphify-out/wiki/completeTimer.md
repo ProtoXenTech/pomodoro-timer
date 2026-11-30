@@ -10,8 +10,8 @@
 - [updateBadge()](updateBadge.md) `EXTRACTED`
 - [getState()](getState.md) `EXTRACTED`
 - [clearAlarms()](clearAlarms.md) `EXTRACTED`
-- [setState()](setState.md) `EXTRACTED`
-- [initializeTimer()](initializeTimer.md) `EXTRACTED`
+- setState() `EXTRACTED`
+- initializeTimer() `EXTRACTED`
 - playCompletionSound() `EXTRACTED`
 - getSettings() `EXTRACTED`
 

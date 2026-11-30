@@ -1,74 +1,205 @@
+<div align="center">
+
 # 🍅 Pomodoro Timer
 
-> Productivity timer tool using the Pomodoro technique — focus, break, repeat.
+<p align="center">
+  <strong>Stay in flow with an interactive circular focus clock, synthesized audio alerts, and zero distractions.</strong>
+</p>
 
-A Manifest V3 Chrome extension built with React: circular dial timer, quick
-presets, custom durations, light/dark themes, a configurable completion chime,
-and background completion notifications.
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-38bdf8?style=flat-square&logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/mv3/intro/)
+[![React 18](https://img.shields.io/badge/React-18.2-61dafb?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Webpack 5](https://img.shields.io/badge/Webpack-5.88-8dd6f9?style=flat-square&logo=webpack&logoColor=black)](https://webpack.js.org/)
+[![Chrome 116+](https://img.shields.io/badge/Chrome-116%2B-4ade80?style=flat-square&logo=googlechrome&logoColor=white)](https://google.com/chrome)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f43f5e?style=flat-square)](LICENSE)
+[![Zero Telemetry](https://img.shields.io/badge/Privacy-100%25%20Offline-10b981?style=flat-square)](PRIVACY_POLICY.md)
 
-## 🛠 Tech Stack
+<br />
 
-| Category | Technology                     |
-| -------- | ------------------------------ |
-| UI       | React 18                       |
-| Build    | Webpack 5 + Babel              |
-| Styling  | SCSS                           |
-| Platform | Chrome Extension (Manifest V3) |
+<img src="assets/banner.png" alt="Pomodoro Timer Hero Banner" width="100%" />
+
+</div>
+
+---
+
+## 📖 Overview
+
+**Pomodoro Timer** is a modern, privacy-first Google Chrome extension engineered for deep work sessions and healthy break intervals. Built with **React 18** and Google's **Manifest V3** standard, it delivers a tactile circular dial, instant one-click duration presets, Web Audio sound synthesis, and desktop notifications without external dependencies or background battery drain.
+
+- 🎯 **Single Purpose:** Clean, focused time management using the Pomodoro technique.
+- 🔒 **Zero Telemetry:** 100% client-side operation with zero tracking, zero analytics, and zero outbound network calls.
+- ⚡ **Lightweight & Fast:** 89 KB production bundle size with instant wakeup.
+
+---
+
+## ✨ Features
+
+### ⏱️ Interactive Circular Dial
+Click or drag anywhere on the dial to set your focus duration in real time. The color-coded progress circle smoothly transitions as time elapses (**Green** ➔ **Amber** ➔ **Red**), keeping you aware of your flow state at a glance.
+
+### ⚡ One-Click Quick Presets & Custom Durations
+Jump straight into productivity with standard intervals (**5m**, **15m**, **25m**, **45m**, **60m**), or enter any custom duration from **1 to 180 minutes**.
+
+### 🔔 Synthesized Web Audio Chimes
+Enjoy clean, pleasant completion alerts without bulky MP3 files:
+- **4 Presets:** *Chime*, *Bell*, *Marimba*, and *Digital*.
+- **Pure Web Audio API:** Generated mathematically in real time with custom harmonics.
+- **Offscreen Document Integration:** Audio plays reliably in background service worker contexts even after the popup is closed.
+- **Full Volume Control:** Integrated volume slider and one-click mute toggle.
+
+### 🎨 High-Contrast Light & Dark Themes
+- **Dark Mode:** Deep glassmorphism with subtle glowing ambient accents, optimized for night sessions.
+- **Light Mode:** Crisp, clean high-contrast styling for bright environments.
+- **Instant Pre-load:** Zero layout shifts or flashes of unstyled content (FOUC).
+
+### 🏷️ Live Toolbar Badge Countdown
+Monitor your remaining minutes or seconds directly from the browser toolbar icon without opening the popup.
+
+---
+
+## 📸 Screenshots
+
+<div align="center">
+  <table>
+    <tr>
+      <td width="50%">
+        <img src="assets/screenshots/screenshot-running.png" alt="Active Focus Timer" />
+        <p align="center"><em>Active Pomodoro session with circular progress dial</em></p>
+      </td>
+      <td width="50%">
+        <img src="assets/screenshots/screenshot-sound.png" alt="Web Audio Sound Presets" />
+        <p align="center"><em>Synthesized Web Audio completion sound panel</em></p>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%">
+        <img src="assets/screenshots/screenshot-custom.png" alt="Custom Intervals" />
+        <p align="center"><em>Flexible custom duration selection (1–180m)</em></p>
+      </td>
+      <td width="50%">
+        <img src="assets/screenshots/screenshot-light.png" alt="Light Theme" />
+        <p align="center"><em>High-contrast light mode with glass styling</em></p>
+      </td>
+    </tr>
+  </table>
+</div>
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+Pomodoro Timer is fully accessible and controllable via keyboard:
+
+| Key | Action |
+| :--- | :--- |
+| `Space` or `Enter` | Start or pause the timer |
+| `ArrowUp` / `ArrowRight` | Increase duration by 1 minute |
+| `ArrowDown` / `ArrowLeft` | Decrease duration by 1 minute |
+| `Tab` | Navigate between dial, presets, controls, and sound settings |
+
+---
+
+## 🛠️ Architecture & Under the Hood
+
+Pomodoro Timer adheres to the latest Chrome Extension Manifest V3 specifications:
+
+```
+┌─────────────────┐       chrome.storage.local        ┌────────────────────────────┐
+│                 │ <───────────────────────────────> │                            │
+│  Popup Window   │                                   │ Background Service Worker  │
+│   (React 18)    │ ──────── chrome.runtime ────────> │        (index.js)          │
+│                 │          sendMessage(...)         │                            │
+└─────────────────┘                                   └─────────────┬──────────────┘
+                                                                    │
+                                                            chrome.alarms API
+                                                                    │
+                                                                    ▼
+                                                      ┌────────────────────────────┐
+                                                      │     Offscreen Document     │
+                                                      │  (Web Audio Synthesizer)   │
+                                                      └────────────────────────────┘
+```
+
+1. **State Persistence (`chrome.storage.local`):** The running countdown and end timestamp survive popup closures and background service worker suspensions.
+2. **Settings Sync (`chrome.storage.sync`):** Themes and sound preferences automatically sync across your Chrome devices.
+3. **Background Lifecycles (`chrome.alarms`):** Timer expiration is driven by absolute wall-clock alarms, ensuring 100% accuracy even if the browser idles or sleeps.
+4. **Offscreen Audio (`chrome.offscreen`):** Solves MV3 service worker audio limitations by opening an ephemeral, zero-overhead document that executes synthesized audio notes and closes immediately.
+
+---
 
 ## 🚀 Getting Started
 
+### Prerequisites
+- Node.js (v18 or higher recommended)
+- Google Chrome (version 116 or higher)
+
+### Installation & Build
+
 ```bash
+# Clone the repository
+git clone https://github.com/ProtoXenTech/pomodoro-timer.git
+cd pomodoro-timer
+
+# Install dependencies
 npm install
-npm run build     # production build into dist/
+
+# Build production bundle
+npm run build
 ```
 
-Then load it in Chrome:
+### Load Unpacked in Chrome
 
-1. Open `chrome://extensions`
-2. Enable **Developer mode**
-3. Click **Load unpacked** and select the `dist/` folder
+1. Open Google Chrome and navigate to `chrome://extensions/`.
+2. Toggle **Developer mode** on (top-right corner).
+3. Click **Load unpacked** (top-left).
+4. Select the `dist/` directory inside this repository.
+5. Pin **Pomodoro Timer** to your Chrome toolbar!
 
-### Development
+### Development Mode
 
 ```bash
-npm start         # rebuilds dist/ on change (webpack --watch)
+# Watch mode with automatic rebuilds
+npm start
+
+# Run code style and lint checks
 npm run lint
+
+# Format codebase with Prettier
 npm run format
+
+# Package for Chrome Web Store
+npm run package
 ```
 
-## ⏱ How it works
+---
 
-- Timer state is stored in `chrome.storage.local`; settings (theme, auto-open,
-  sound) live in `chrome.storage.sync`.
-- While running, an absolute `endTime` is stored and a `chrome.alarms` alarm is
-  scheduled for completion, so the timer survives the popup closing and the MV3
-  service worker being suspended.
-- The popup ticks locally once per second; the background service worker only
-  handles completion, the toolbar badge, and notifications.
+## 📦 Chrome Web Store Submission
 
-## 🔔 Completion sound
+This repository includes a production-ready Chrome Web Store submission package:
 
-Completion sounds are synthesized with the Web Audio API — there are no audio
-files to bundle. Four presets are available (Chime, Bell, Marimba, Digital)
-with an on/off toggle and volume slider in the popup.
+- **Release Archive:** `pomodoro-timer-v1.0.0.zip` (generated via `npm run package`)
+- **Store Listing Copy:** [STORE_LISTING.md](STORE_LISTING.md) (copy-paste text, keywords, and descriptions)
+- **Step-by-Step Walkthrough:** [CHROME_STORE_SUBMISSION_GUIDE.md](CHROME_STORE_SUBMISSION_GUIDE.md)
+- **Pre-generated Visual Assets:** [store-assets/](store-assets/) (icons, 4 screenshots, small promo tile, marquee banner)
 
-Because MV3 service workers have no DOM, the background delegates playback to a
-hidden **offscreen document** (`src/offscreen/`) that owns the `AudioContext`.
-This means the sound plays even when the popup is closed. The document closes
-itself as soon as playback finishes.
+---
 
-Settings live in `chrome.storage.sync`:
+## 🔒 Privacy & Permissions
 
-| Key            | Default | Meaning                             |
-| -------------- | ------- | ----------------------------------- |
-| `soundEnabled` | `true`  | Play a sound on completion          |
-| `soundVolume`  | `0.7`   | Playback volume (0–1)               |
-| `soundPreset`  | `chime` | Preset id from `src/utils/sound.js` |
+Pomodoro Timer requests only the minimum required permissions under the Principle of Least Privilege:
 
-> Requires Chrome 116+ (uses the `chrome.offscreen` API and
-> `runtime.getContexts()` to detect an existing document). Sound is skipped
-> silently on older versions; the notification still appears.
+| Permission | Justification |
+| :--- | :--- |
+| `storage` | Saves timer countdown state locally and synchronizes user theme & sound preferences. |
+| `notifications` | Alerts you when your work session or break period finishes. |
+| `alarms` | Schedules accurate completion timers across Manifest V3 worker lifecycles. |
+| `offscreen` | Synthesizes Web Audio completion chimes in the background. |
+
+Read the full [Privacy Policy](PRIVACY_POLICY.md).
+
+---
 
 ## 📄 License
 
-MIT
+This project is open-source and available under the [MIT License](LICENSE).
+
+Developed with care by **[BuildPress](https://buildpress.dev)**.

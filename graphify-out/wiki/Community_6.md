@@ -1,13 +1,12 @@
 # Community 6
 
-> 14 nodes · cohesion 0.14
+> 13 nodes · cohesion 0.15
 
 ## Key Concepts
 
 - **Chrome Web Store — Store Listing & Metadata** (6 connections) — `STORE_LISTING.md`
 - **4. Privacy Practices Tab (Copy & Paste for CWS Review)** (5 connections) — `STORE_LISTING.md`
 - **1. Product Details** (4 connections) — `STORE_LISTING.md`
-- **STORE_LISTING.md** (1 connections) — `STORE_LISTING.md`
 - **2. Detailed Description (Formatted for Web Store)** (1 connections) — `STORE_LISTING.md`
 - **3. Visual Assets Upload Checklist** (1 connections) — `STORE_LISTING.md`
 - **5. Distribution Settings** (1 connections) — `STORE_LISTING.md`
@@ -21,7 +20,7 @@
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 

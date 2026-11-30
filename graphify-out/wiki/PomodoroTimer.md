@@ -9,7 +9,7 @@
 ### calls
 - [playSound()](playSound.md) `EXTRACTED`
 - [getRemainingSeconds()](getRemainingSeconds.md) `EXTRACTED`
-- loadTimerState() `EXTRACTED`
+- [loadTimerState()](loadTimerState.md) `EXTRACTED`
 - clampDuration() `EXTRACTED`
 - getTimerProgressColor() `EXTRACTED`
 - saveSettings() `EXTRACTED`

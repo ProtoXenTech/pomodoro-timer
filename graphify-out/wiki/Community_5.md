@@ -1,11 +1,12 @@
 # Community 5
 
-> 46 nodes · cohesion 0.06
+> 51 nodes · cohesion 0.05
 
 ## Key Concepts
 
 - **package.json** (31 connections) — `package.json`
 - **devDependencies** (20 connections) — `package.json`
+- **webpack.config.js** (6 connections) — `webpack.config.js`
 - **copy-webpack-plugin** (3 connections) — `package.json`
 - **html-webpack-plugin** (3 connections) — `package.json`
 - **@babel/core@^7.23.0** (2 connections) — `package.json`
@@ -28,23 +29,22 @@
 - **webpack@^5.88.0** (2 connections) — `package.json`
 - **webpack-cli@^5.1.0** (2 connections) — `package.json`
 - **@babel/core** (2 connections) — `package.json`
-- **babel-eslint** (2 connections) — `package.json`
-- *... and 21 more nodes in this community*
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
 - [react](react.md) (3 shared connections)
-- [webpack.config.js](webpack.config.js.md) (2 shared connections)
 - [author](author.md) (1 shared connections)
 - [scripts](scripts.md) (1 shared connections)
 
 ## Source Files
 
 - `package.json`
+- `webpack.config.js`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (100%)
+- EXTRACTED: 75 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

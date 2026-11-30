@@ -8,7 +8,7 @@
 
 ### calls
 - [completeTimer()](completeTimer.md) `EXTRACTED`
-- [setState()](setState.md) `EXTRACTED`
+- setState() `EXTRACTED`
 - pauseTimer() `EXTRACTED`
 - resetTimer() `EXTRACTED`
 - startTimer() `EXTRACTED`
