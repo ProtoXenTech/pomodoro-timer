@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - Pomodoro Timer</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #1f2937;
+      background-color: #f9fafb;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    h1 { color: #111827; border-bottom: 2px solid #f3f4f6; padding-bottom: 12px; }
+    h2 { color: #1f2937; margin-top: 32px; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th, td { border: 1px solid #e5e7eb; padding: 12px; text-align: left; }
+    th { background: #f3f4f6; font-weight: 600; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    .badge { display: inline-block; background: #dcfce7; color: #166534; padding: 4px 12px; border-radius: 9999px; font-size: 0.85em; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">Privacy First</span>
+    <h1>Privacy Policy for Pomodoro Timer</h1>
+    <p><strong>Last updated:</strong> November 30, 2026</p>
+    
+    <h2>1. Zero Data Collection</h2>
+    <p>BuildPress operates the <strong>Pomodoro Timer</strong> Chrome extension. The extension is built as a 100% client-side offline productivity utility. We do not collect, transmit, sell, or monitor any personal user data, browsing history, keystrokes, or diagnostics. Zero analytics tracking libraries are used.</p>
+
+    <h2>2. Storage API Usage</h2>
+    <ul>
+      <li><code>chrome.storage.local</code>: Saves your active countdown timer state locally in your browser.</li>
+      <li><code>chrome.storage.sync</code>: Remembers your preferences (theme, audio presets, volume) across devices using your existing Google Chrome account sync.</li>
+    </ul>
+
+    <h2>3. Permissions & Justifications</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Permission</th>
+          <th>Justification</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>storage</code></td>
+          <td>Used to remember timer countdown state and user preferences (theme, sounds).</td>
+        </tr>
+        <tr>
+          <td><code>notifications</code></td>
+          <td>Used to show a desktop alert when your focus or break period finishes.</td>
+        </tr>
+        <tr>
+          <td><code>alarms</code></td>
+          <td>Used to schedule timer completion when the service worker is idle or suspended.</td>
+        </tr>
+        <tr>
+          <td><code>offscreen</code></td>
+          <td>Used strictly to synthesize Web Audio completion chimes when the popup is closed.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Contact</h2>
+    <p>For questions or support, email <a href="mailto:hello@buildpress.dev">hello@buildpress.dev</a> or visit <a href="https://buildpress.dev">https://buildpress.dev</a>.</p>
+  </div>
+</body>
+</html>

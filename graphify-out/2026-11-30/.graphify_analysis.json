@@ -1,0 +1,367 @@
+{
+  "communities": {
+    "0": [
+      "src_components_pomodorotimer_pomodorotimer",
+      "src_components_pomodorotimer_pomodorotimer_pomodorotimer",
+      "src_components_pomodorotimer_pomodorotimer_sendmessage",
+      "src_offscreen_offscreen",
+      "src_utils_sound",
+      "src_utils_sound_clampvolume",
+      "src_utils_sound_default_sound_preset",
+      "src_utils_sound_default_sound_volume",
+      "src_utils_sound_getaudiocontext",
+      "src_utils_sound_getsoundpreset",
+      "src_utils_sound_notetofrequency",
+      "src_utils_sound_playsound",
+      "src_utils_sound_semitones",
+      "src_utils_sound_sound_presets",
+      "src_utils_themecolors",
+      "src_utils_themecolors_colors",
+      "src_utils_themecolors_getthemecolors",
+      "src_utils_themecolors_gettimerprogresscolor",
+      "src_utils_timerutils",
+      "src_utils_timerutils_calculateprogress",
+      "src_utils_timerutils_calculatetimefromangle",
+      "src_utils_timerutils_clampduration",
+      "src_utils_timerutils_default_duration",
+      "src_utils_timerutils_default_settings",
+      "src_utils_timerutils_default_state",
+      "src_utils_timerutils_formattime",
+      "src_utils_timerutils_loadsettings",
+      "src_utils_timerutils_max_duration",
+      "src_utils_timerutils_min_duration",
+      "src_utils_timerutils_savesettings",
+      "src_utils_timerutils_settings_key",
+      "src_utils_timerutils_settings_storage",
+      "src_utils_timerutils_state_key",
+      "src_utils_timerutils_state_storage"
+    ],
+    "1": [
+      "public_manifest",
+      "public_manifest_action",
+      "public_manifest_action_default_icon",
+      "public_manifest_action_default_popup",
+      "public_manifest_action_default_title",
+      "public_manifest_background",
+      "public_manifest_background_service_worker",
+      "public_manifest_default_icon_128",
+      "public_manifest_default_icon_16",
+      "public_manifest_default_icon_32",
+      "public_manifest_default_icon_48",
+      "public_manifest_description",
+      "public_manifest_homepage_url",
+      "public_manifest_icons",
+      "public_manifest_icons_128",
+      "public_manifest_icons_16",
+      "public_manifest_icons_32",
+      "public_manifest_icons_48",
+      "public_manifest_manifest_version",
+      "public_manifest_minimum_chrome_version",
+      "public_manifest_name",
+      "public_manifest_permissions",
+      "public_manifest_version"
+    ],
+    "2": [
+      "src_index",
+      "src_index_clearalarms",
+      "src_index_completetimer",
+      "src_index_ensureoffscreendocument",
+      "src_index_getsettings",
+      "src_index_getstate",
+      "src_index_initializetimer",
+      "src_index_pausetimer",
+      "src_index_playcompletionsound",
+      "src_index_refreshbadge",
+      "src_index_resettimer",
+      "src_index_seeddefaults",
+      "src_index_sendoffscreenplayback",
+      "src_index_setduration",
+      "src_index_setstate",
+      "src_index_starttimer",
+      "src_utils_timerutils_getremainingseconds",
+      "src_utils_timerutils_loadtimerstate",
+      "src_utils_timerutils_normalizestate",
+      "src_utils_timerutils_savetimerstate",
+      "src_utils_timerutils_updatebadge"
+    ],
+    "3": [
+      "package_dependencies",
+      "package_dependencies_react",
+      "package_dependencies_react_dom",
+      "ref_react",
+      "ref_react_dom",
+      "src_components_popup_popup",
+      "src_components_popup_popup_popup",
+      "src_popup",
+      "src_popup_root"
+    ],
+    "4": [
+      "package_devdependencies_copy_webpack_plugin",
+      "package_devdependencies_html_webpack_plugin",
+      "ref_copy_webpack_plugin",
+      "ref_html_webpack_plugin",
+      "ref_path",
+      "webpack_config",
+      "webpack_config_copywebpackplugin",
+      "webpack_config_htmlwebpackplugin",
+      "webpack_config_path"
+    ],
+    "5": [
+      "package",
+      "package_description",
+      "package_keywords",
+      "package_license",
+      "package_main",
+      "package_name",
+      "package_version"
+    ],
+    "6": [
+      "package_devdependencies",
+      "package_devdependencies_babel_eslint_parser",
+      "package_devdependencies_css_loader",
+      "package_devdependencies_eslint",
+      "ref_babel_eslint_parser",
+      "ref_css_loader",
+      "ref_eslint"
+    ],
+    "7": [
+      "package_scripts",
+      "package_scripts_build",
+      "package_scripts_format",
+      "package_scripts_lint",
+      "package_scripts_lint_fix",
+      "package_scripts_start"
+    ],
+    "8": [
+      "package_author",
+      "package_author_email",
+      "package_author_name",
+      "package_author_url"
+    ],
+    "9": [
+      "package_devdependencies_babel_core",
+      "ref_babel_core"
+    ],
+    "10": [
+      "package_devdependencies_babel_eslint",
+      "ref_babel_eslint"
+    ],
+    "11": [
+      "package_devdependencies_babel_loader",
+      "ref_babel_loader"
+    ],
+    "12": [
+      "package_devdependencies_babel_preset_env",
+      "ref_babel_preset_env"
+    ],
+    "13": [
+      "package_devdependencies_babel_preset_react",
+      "ref_babel_preset_react"
+    ],
+    "14": [
+      "package_devdependencies_eslint_config_react",
+      "ref_eslint_config_react"
+    ],
+    "15": [
+      "package_devdependencies_eslint_plugin_react",
+      "ref_eslint_plugin_react"
+    ],
+    "16": [
+      "package_devdependencies_eslint_plugin_react_hooks",
+      "ref_eslint_plugin_react_hooks"
+    ],
+    "17": [
+      "package_devdependencies_prettier",
+      "ref_prettier"
+    ],
+    "18": [
+      "package_devdependencies_sass",
+      "ref_sass"
+    ],
+    "19": [
+      "package_devdependencies_sass_loader",
+      "ref_sass_loader"
+    ],
+    "20": [
+      "package_devdependencies_style_loader",
+      "ref_style_loader"
+    ],
+    "21": [
+      "package_devdependencies_webpack",
+      "ref_webpack"
+    ],
+    "22": [
+      "package_devdependencies_webpack_cli",
+      "ref_webpack_cli"
+    ],
+    "23": [
+      "eslintrc"
+    ],
+    "24": [
+      "src_theme_init"
+    ]
+  },
+  "cohesion": {
+    "0": 0.13012477718360071,
+    "1": 0.08695652173913043,
+    "2": 0.26666666666666666,
+    "3": 0.3055555555555556,
+    "4": 0.2222222222222222,
+    "5": 0.2857142857142857,
+    "6": 0.2857142857142857,
+    "7": 0.3333333333333333,
+    "8": 0.5,
+    "9": 1.0,
+    "10": 1.0,
+    "11": 1.0,
+    "12": 1.0,
+    "13": 1.0,
+    "14": 1.0,
+    "15": 1.0,
+    "16": 1.0,
+    "17": 1.0,
+    "18": 1.0,
+    "19": 1.0,
+    "20": 1.0,
+    "21": 1.0,
+    "22": 1.0,
+    "23": 1.0,
+    "24": 1.0
+  },
+  "gods": [
+    {
+      "id": "src_components_pomodorotimer_pomodorotimer_pomodorotimer",
+      "label": "PomodoroTimer()",
+      "degree": 16
+    },
+    {
+      "id": "src_utils_timerutils_updatebadge",
+      "label": "updateBadge()",
+      "degree": 10
+    },
+    {
+      "id": "src_utils_sound_playsound",
+      "label": "playSound()",
+      "degree": 8
+    },
+    {
+      "id": "src_index_completetimer",
+      "label": "completeTimer()",
+      "degree": 8
+    },
+    {
+      "id": "src_utils_timerutils_getremainingseconds",
+      "label": "getRemainingSeconds()",
+      "degree": 8
+    },
+    {
+      "id": "src_index_clearalarms",
+      "label": "clearAlarms()",
+      "degree": 7
+    },
+    {
+      "id": "src_index_getstate",
+      "label": "getState()",
+      "degree": 7
+    },
+    {
+      "id": "src_index_initializetimer",
+      "label": "initializeTimer()",
+      "degree": 7
+    },
+    {
+      "id": "src_index_setstate",
+      "label": "setState()",
+      "degree": 7
+    },
+    {
+      "id": "src_utils_timerutils_loadtimerstate",
+      "label": "loadTimerState()",
+      "degree": 7
+    }
+  ],
+  "surprises": [
+    {
+      "source": "PomodoroTimer()",
+      "target": "getRemainingSeconds()",
+      "source_files": [
+        "src/components/PomodoroTimer/PomodoroTimer.jsx",
+        "src/utils/timerUtils.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "PomodoroTimer()",
+      "target": "loadTimerState()",
+      "source_files": [
+        "src/components/PomodoroTimer/PomodoroTimer.jsx",
+        "src/utils/timerUtils.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "Popup()",
+      "target": "PomodoroTimer()",
+      "source_files": [
+        "src/components/Popup/Popup.jsx",
+        "src/components/PomodoroTimer/PomodoroTimer.jsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "updateBadge()",
+      "target": "getTimerProgressColor()",
+      "source_files": [
+        "src/utils/timerUtils.js",
+        "src/utils/themeColors.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "setDuration()",
+      "target": "clampDuration()",
+      "source_files": [
+        "src/index.js",
+        "src/utils/timerUtils.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `react` connect `react` to `PomodoroTimer.jsx`, `package.json`?",
+      "why": "High betweenness centrality (0.342) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `PomodoroTimer.jsx` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.13012477718360071 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `devDependencies` connect `devDependencies` to `webpack.config.js`, `package.json`, `@babel/core@^7.23.0`, `babel-eslint@^10.1.0`, `babel-loader@^9.1.0`, `@babel/preset-env@^7.23.0`, `@babel/preset-react@^7.22.0`, `eslint-config-react@^1.1.7`, `eslint-plugin-react@^7.37.5`, `eslint-plugin-react-hooks@^4.6.2`, `prettier@^3.0.0`, `sass@^1.97.2`, `sass-loader@^16.0.6`, `style-loader@^3.3.0`, `webpack@^5.88.0`, `webpack-cli@^5.1.0`?",
+      "why": "High betweenness centrality (0.111) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `manifest.json` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `scripts` connect `scripts` to `package.json`?",
+      "why": "High betweenness centrality (0.055) - this node is a cross-community bridge."
+    }
+  ]
+}

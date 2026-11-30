@@ -1,0 +1,8 @@
+*.log
+.astro/
+.ddev/
+.next/
+build/
+dist/
+graphify-out/
+node_modules/

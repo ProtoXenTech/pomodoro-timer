@@ -27,6 +27,10 @@ import './PomodoroTimer.scss';
 // Fire-and-forget message with runtime.lastError handled.
 const sendMessage = (message) =>
   new Promise((resolve) => {
+    if (typeof chrome === 'undefined' || !chrome.runtime?.sendMessage) {
+      resolve(null);
+      return;
+    }
     chrome.runtime.sendMessage(message, (response) => {
       if (chrome.runtime.lastError) {
         console.error(chrome.runtime.lastError.message);
@@ -133,10 +137,12 @@ const PomodoroTimer = () => {
       }
     };
 
-    chrome.storage.onChanged.addListener(handleStorageChange);
-    return () => {
-      chrome.storage.onChanged.removeListener(handleStorageChange);
-    };
+    if (typeof chrome !== 'undefined' && chrome.storage?.onChanged) {
+      chrome.storage.onChanged.addListener(handleStorageChange);
+      return () => {
+        chrome.storage.onChanged.removeListener(handleStorageChange);
+      };
+    }
   }, [applyTheme]);
 
   // Tick locally while the popup is open; the background only owns the alarm.

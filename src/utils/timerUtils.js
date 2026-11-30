@@ -61,6 +61,7 @@ export const getRemainingSeconds = (state, now = Date.now()) => {
 };
 
 export const updateBadge = (timeRemaining, totalSeconds) => {
+  if (typeof chrome === 'undefined' || !chrome.action?.setBadgeText) return;
   if (timeRemaining > 0) {
     const mins = Math.floor(timeRemaining / 60);
     const secs = timeRemaining % 60;
@@ -79,11 +80,14 @@ const normalizeState = (state) => ({ ...DEFAULT_STATE, ...(state || {}) });
 
 export const loadTimerState = async () => {
   try {
+    if (typeof chrome === 'undefined' || !chrome.storage?.local) {
+      return { ...DEFAULT_STATE };
+    }
     const local = await chrome.storage.local.get([STATE_KEY]);
     let state = local[STATE_KEY];
 
     // Migrate legacy state written to sync by older versions.
-    if (!state) {
+    if (!state && chrome.storage.sync) {
       const sync = await chrome.storage.sync.get([STATE_KEY]);
       state = sync[STATE_KEY];
       if (state) {
@@ -102,6 +106,7 @@ export const loadTimerState = async () => {
 
 export const saveTimerState = async (state) => {
   try {
+    if (typeof chrome === 'undefined' || !chrome.storage?.local) return;
     await chrome.storage.local.set({ [STATE_KEY]: normalizeState(state) });
   } catch (error) {
     console.error('Error saving timer state:', error);
@@ -110,6 +115,9 @@ export const saveTimerState = async (state) => {
 
 export const loadSettings = async () => {
   try {
+    if (typeof chrome === 'undefined' || !chrome.storage?.sync) {
+      return { ...DEFAULT_SETTINGS };
+    }
     const result = await chrome.storage.sync.get([SETTINGS_KEY]);
     return { ...DEFAULT_SETTINGS, ...(result[SETTINGS_KEY] || {}) };
   } catch (error) {
@@ -120,6 +128,7 @@ export const loadSettings = async () => {
 
 export const saveSettings = async (settings) => {
   try {
+    if (typeof chrome === 'undefined' || !chrome.storage?.sync) return;
     const current = await loadSettings();
     await chrome.storage.sync.set({
       [SETTINGS_KEY]: { ...current, ...settings },
