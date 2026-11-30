@@ -1,17 +1,16 @@
 # author
 
-> 4 nodes · cohesion 0.50
+> 3 nodes · cohesion 0.67
 
 ## Key Concepts
 
-- **author** (4 connections) — `package.json`
-- **email** (1 connections) — `package.json`
+- **author** (3 connections) — `package.json`
 - **name** (1 connections) — `package.json`
 - **url** (1 connections) — `package.json`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 31](Community_31.md) (1 shared connections)
 
 ## Source Files
 
@@ -19,7 +18,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

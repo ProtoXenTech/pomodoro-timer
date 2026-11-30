@@ -1,12 +1,20 @@
 {
   "name": "pomodoro-timer",
   "version": "1.0.0",
-  "description": "A React-based Pomodoro timer Chrome extension with circular interface",
+  "description": "Pomodoro Timer — Clean React-based circular focus timer Chrome extension with synthesized audio alerts and Manifest V3.",
   "main": "src/index.js",
+  "author": {
+    "name": "ProtoXen",
+    "url": "https://protoxen.com/"
+  },
+  "publisher": "ProtoXen",
+  "homepage": "https://protoxen.com/",
   "scripts": {
-    "build": "webpack --mode production",
-    "package": "npm run build && (cd dist && zip -r ../pomodoro-timer-v1.0.0.zip . -x '*.DS_Store') && echo 'Package created: pomodoro-timer-v1.0.0.zip'",
-    "generate:assets": "python3 scripts/generate_store_assets.py",
+    "build": "webpack --mode production && node scripts/package-extension.js",
+    "build:extension": "webpack --mode production && node scripts/package-extension.js",
+    "package": "node scripts/package-extension.js",
+    "test": "node --test tests/*.test.js",
+    "generate:assets": "python3 scripts/generate_store_assets.py && python3 scripts/generate_repo_assets.py",
     "start": "webpack --mode development --watch",
     "lint": "eslint src --ext .js,.jsx",
     "lint:fix": "eslint src --ext .js,.jsx --fix",
@@ -16,16 +24,14 @@
     "graphify:check": "graphify hook status"
   },
   "keywords": [
+    "pomodoro",
+    "timer",
     "chrome-extension",
     "react",
-    "popup",
-    "manifest-v3"
+    "manifest-v3",
+    "productivity",
+    "protoxen"
   ],
-  "author": {
-    "name": "BuildPress",
-    "email": "hello@buildpress.dev",
-    "url": "https://buildpress.dev"
-  },
   "license": "MIT",
   "dependencies": {
     "react": "^18.2.0",
@@ -45,6 +51,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^4.6.2",
     "html-webpack-plugin": "^5.5.0",
+    "jszip": "^3.10.2",
     "prettier": "^3.0.0",
     "sass": "^1.97.2",
     "sass-loader": "^16.0.6",

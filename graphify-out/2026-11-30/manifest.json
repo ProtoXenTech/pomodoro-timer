@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1789467125.1365364,
-    "seen": 1796034370.2467258,
-    "ast_hash": "5d641271ea9bd48b5be9d641c84fc891",
+    "mtime": 1796034624.030329,
+    "seen": 1796034661.1931608,
+    "ast_hash": "2dfa8b435434af230e914a558be9fe30",
     "semantic_hash": ""
   },
   "STORE_LISTING.md": {
@@ -195,6 +195,54 @@
     "mtime": 1796034262.5258946,
     "seen": 1796034370.2467859,
     "ast_hash": "53f2126e4e98dba4c156d1c69893fdd0",
+    "semantic_hash": ""
+  },
+  "scripts/generate_repo_assets.py": {
+    "mtime": 1796034592.8607714,
+    "seen": 1796034661.1930842,
+    "ast_hash": "e01596f4ee589549405ef74e600e3f28",
+    "semantic_hash": ""
+  },
+  "assets/banner.png": {
+    "mtime": 1796034596.807842,
+    "seen": 1796034661.193185,
+    "ast_hash": "f9ae19016f8c6815420c3238447235b3",
+    "semantic_hash": ""
+  },
+  "assets/logo.png": {
+    "mtime": 1796034596.579838,
+    "seen": 1796034661.1931891,
+    "ast_hash": "86848299e5a7c95d55d2cde32a9b84a3",
+    "semantic_hash": ""
+  },
+  "assets/logo.svg": {
+    "mtime": 1796034596.5817893,
+    "seen": 1796034661.193193,
+    "ast_hash": "3bdf255281d2872ce363610f62409d92",
+    "semantic_hash": ""
+  },
+  "assets/screenshots/screenshot-custom.png": {
+    "mtime": 1796034596.5170882,
+    "seen": 1796034661.193197,
+    "ast_hash": "46c3af06c6039a7a34413e9b6dae4c0c",
+    "semantic_hash": ""
+  },
+  "assets/screenshots/screenshot-light.png": {
+    "mtime": 1796034596.5172393,
+    "seen": 1796034661.193201,
+    "ast_hash": "53f2126e4e98dba4c156d1c69893fdd0",
+    "semantic_hash": ""
+  },
+  "assets/screenshots/screenshot-running.png": {
+    "mtime": 1796034596.5158367,
+    "seen": 1796034661.1932049,
+    "ast_hash": "e8004740fc2b8b8c65a8bbf427149b8b",
+    "semantic_hash": ""
+  },
+  "assets/screenshots/screenshot-sound.png": {
+    "mtime": 1796034596.516902,
+    "seen": 1796034661.193209,
+    "ast_hash": "c15435f08d993acaacf67fb749f232a3",
     "semantic_hash": ""
   },
   "package-lock.json": {

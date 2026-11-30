@@ -8,11 +8,11 @@ module.exports = (env, argv = {}) => {
   return {
     entry: {
       popup: './src/popup.js',
-      index: './src/index.js',
+      background: './src/index.js',
       offscreen: './src/offscreen/offscreen.js',
     },
     output: {
-      path: path.resolve(__dirname, 'dist'),
+      path: path.resolve(__dirname, 'extension'),
       filename: '[name].js',
       clean: true,
       // `self` resolves to window in the popup and to the worker global in the
@@ -59,7 +59,7 @@ module.exports = (env, argv = {}) => {
       new CopyWebpackPlugin({
         patterns: [
           { from: 'public/manifest.json', to: 'manifest.json' },
-          { from: 'public/icons', to: 'icons' },
+          { from: 'public/assets', to: 'assets' },
           { from: 'src/theme-init.js', to: 'theme-init.js' },
         ],
       }),

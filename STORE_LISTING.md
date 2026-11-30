@@ -80,8 +80,8 @@ Pomodoro Timer values your privacy:
 • Works fully offline without an internet connection.
 • Your preferences (theme, audio volume, presets) sync securely across your Chrome instances using Chrome's built-in storage.
 
-Developed with care by BuildPress (https://buildpress.dev).
-Support & feedback: hello@buildpress.dev
+Developed and published with care by ProtoXen (https://protoxen.com/).
+Support & feedback: https://protoxen.com/
 ```
 
 ---
@@ -126,7 +126,7 @@ Pomodoro Timer provides a Pomodoro technique focus timer with a circular dial, c
 
 ### Privacy Policy URL
 ```text
-https://buildpress.dev/privacy
+https://github.com/ProtoXenTech/pomodoro-timer/blob/main/PRIVACY.md
 ```
 *(Or your public GitHub raw URL to `PRIVACY_POLICY.md`)*
 

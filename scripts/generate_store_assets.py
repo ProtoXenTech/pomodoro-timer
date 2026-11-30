@@ -13,7 +13,8 @@ os.makedirs(ASSETS_DIR, exist_ok=True)
 os.makedirs(TMP_DIR, exist_ok=True)
 
 # Copy icon-128
-subprocess.run(['cp', os.path.join(PROJECT_DIR, 'public/icons/icon-128.png'), os.path.join(ASSETS_DIR, 'icon-128.png')], check=True)
+icon_src = os.path.join(PROJECT_DIR, 'public/assets/icon128.png') if os.path.exists(os.path.join(PROJECT_DIR, 'public/assets/icon128.png')) else os.path.join(PROJECT_DIR, 'public/icons/icon-128.png')
+subprocess.run(['cp', icon_src, os.path.join(ASSETS_DIR, 'icon-128.png')], check=True)
 
 # 1. Compile SCSS to CSS
 css_path = os.path.join(TMP_DIR, 'style.css')

@@ -2,7 +2,7 @@
 
 **Last updated:** November 30, 2026
 
-BuildPress ("we", "our", or "us") operates the **Pomodoro Timer** Chrome extension. We respect your privacy and are committed to protecting it through our adherence to this privacy policy.
+ProtoXen ("we", "our", or "us") operates the **Pomodoro Timer** Chrome extension. We respect your privacy and are committed to protecting it through our adherence to this privacy policy.
 
 ---
 
@@ -56,7 +56,6 @@ If we ever update this policy, we will post the revised version with an updated 
 
 If you have questions or concerns about this privacy policy or the extension, please reach out:
 
-- **Developer:** BuildPress
-- **Email:** [hello@buildpress.dev](mailto:hello@buildpress.dev)
-- **Website:** [https://buildpress.dev](https://buildpress.dev)
-- **Source Code Repository:** [https://github.com/buildpress/pomodoro-timer](https://github.com/buildpress/pomodoro-timer)
+- **Publisher:** ProtoXen
+- **Website:** [https://protoxen.com/](https://protoxen.com/)
+- **Source Code Repository:** [https://github.com/ProtoXenTech/pomodoro-timer](https://github.com/ProtoXenTech/pomodoro-timer)

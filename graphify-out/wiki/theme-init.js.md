@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **theme-init.js** (0 connections) — `src/theme-init.js`
+- **src/theme-init.js** (0 connections) — `src/theme-init.js`
 
 ## Relationships
 

@@ -124,6 +124,38 @@ Pomodoro Timer adheres to the latest Chrome Extension Manifest V3 specifications
 3. **Background Lifecycles (`chrome.alarms`):** Timer expiration is driven by absolute wall-clock alarms, ensuring 100% accuracy even if the browser idles or sleeps.
 4. **Offscreen Audio (`chrome.offscreen`):** Solves MV3 service worker audio limitations by opening an ephemeral, zero-overhead document that executes synthesized audio notes and closes immediately.
 
+## 📂 Repository Structure
+
+```
+pomodoro-timer/
+├── extension/                 # Standalone Chrome Extension (Unpacked)
+│   ├── manifest.json          # Chrome Manifest V3 configuration
+│   ├── background.js          # Background Service Worker (Alarms, Notifications)
+│   ├── popup.html             # Action popup HTML
+│   ├── popup.js               # Compiled React popup application
+│   ├── offscreen.html         # Offscreen audio synthesis document
+│   ├── offscreen.js           # Web Audio synthesizer worker
+│   ├── theme-init.js          # Zero-FOUC theme initializer
+│   └── assets/                # Extension icons (16px, 32px, 48px, 128px, 256px, 512px)
+├── src/                       # React 18 Source Code & SCSS
+│   ├── components/            # PomodoroTimer & Popup components
+│   ├── utils/                 # Audio synthesis, timer calculations & themes
+│   ├── offscreen/             # Offscreen audio source
+│   ├── popup.js               # React entry point
+│   └── index.js               # Service worker source
+├── public/                    # Static extension assets & manifest template
+├── scripts/                   # Automated build & packaging scripts
+│   ├── package-extension.js   # Extension validator & ZIP packager
+│   ├── generate_store_assets.py # Chrome Web Store asset generator
+│   └── generate_repo_assets.py  # GitHub hero banner & logo generator
+├── store-assets/              # Pre-generated Chrome Web Store promo tiles & screenshots
+├── assets/                    # Repository visual assets (Hero banner, logo, screenshots)
+├── tests/                     # Manifest & extension unit tests
+├── PRIVACY.md                 # Public Privacy Policy
+├── STORE_LISTING.md           # Chrome Web Store metadata & permission justifications
+└── CHROME_STORE_SUBMISSION_GUIDE.md # Step-by-step submission guide
+```
+
 ---
 
 ## 🚀 Getting Started
@@ -142,7 +174,7 @@ cd pomodoro-timer
 # Install dependencies
 npm install
 
-# Build production bundle
+# Build extension and package release ZIP
 npm run build
 ```
 
@@ -151,7 +183,7 @@ npm run build
 1. Open Google Chrome and navigate to `chrome://extensions/`.
 2. Toggle **Developer mode** on (top-right corner).
 3. Click **Load unpacked** (top-left).
-4. Select the `dist/` directory inside this repository.
+4. Select the `extension/` directory inside this repository.
 5. Pin **Pomodoro Timer** to your Chrome toolbar!
 
 ### Development Mode
@@ -159,6 +191,9 @@ npm run build
 ```bash
 # Watch mode with automatic rebuilds
 npm start
+
+# Run unit tests
+npm test
 
 # Run code style and lint checks
 npm run lint
@@ -194,12 +229,13 @@ Pomodoro Timer requests only the minimum required permissions under the Principl
 | `alarms` | Schedules accurate completion timers across Manifest V3 worker lifecycles. |
 | `offscreen` | Synthesizes Web Audio completion chimes in the background. |
 
-Read the full [Privacy Policy](PRIVACY_POLICY.md).
+Read the full [Privacy Policy](PRIVACY.md).
 
 ---
 
 ## 📄 License
 
-This project is open-source and available under the [MIT License](LICENSE).
+This project is open-source and available under the MIT License.
 
-Developed with care by **[BuildPress](https://buildpress.dev)**.
+Published and maintained with care by **[ProtoXen](https://protoxen.com/)**.
+

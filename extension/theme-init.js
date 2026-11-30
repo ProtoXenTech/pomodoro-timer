@@ -1,0 +1,1 @@
+!function(){try{const t=localStorage.getItem("theme")||"dark";document.documentElement.setAttribute("data-theme",t),document.documentElement.style.backgroundColor="light"===t?"#f8f9fa":"#0f0f23"}catch(t){document.documentElement.setAttribute("data-theme","dark"),document.documentElement.style.backgroundColor="#0f0f23"}}();

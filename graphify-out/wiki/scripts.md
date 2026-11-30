@@ -1,11 +1,12 @@
 # scripts
 
-> 11 nodes · cohesion 0.18
+> 13 nodes · cohesion 0.15
 
 ## Key Concepts
 
-- **scripts** (11 connections) — `package.json`
+- **scripts** (13 connections) — `package.json`
 - **build** (1 connections) — `package.json`
+- **build:extension** (1 connections) — `package.json`
 - **format** (1 connections) — `package.json`
 - **generate:assets** (1 connections) — `package.json`
 - **graphify:check** (1 connections) — `package.json`
@@ -15,10 +16,11 @@
 - **lint:fix** (1 connections) — `package.json`
 - **package** (1 connections) — `package.json`
 - **start** (1 connections) — `package.json`
+- **test** (1 connections) — `package.json`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 31](Community_31.md) (1 shared connections)
 
 ## Source Files
 
@@ -26,7 +28,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

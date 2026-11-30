@@ -59,7 +59,7 @@ Before you begin:
 6. **Language:**
    - Select **English (United States)**.
 7. **Homepage URL:**
-   - `https://buildpress.dev`
+   - `https://protoxen.com/`
 
 ---
 

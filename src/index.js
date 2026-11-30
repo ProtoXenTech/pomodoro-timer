@@ -183,7 +183,7 @@ const completeTimer = async () => {
 
     chrome.notifications.create({
       type: 'basic',
-      iconUrl: 'icons/icon-48.png',
+      iconUrl: 'assets/icon48.png',
       title: 'Timer Complete!',
       message: 'Your Pomodoro session has ended.',
     });

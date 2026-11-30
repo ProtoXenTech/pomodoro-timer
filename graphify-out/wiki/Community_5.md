@@ -1,50 +1,43 @@
 # Community 5
 
-> 51 nodes · cohesion 0.05
+> 11 nodes · cohesion 0.18
 
 ## Key Concepts
 
-- **package.json** (31 connections) — `package.json`
-- **devDependencies** (20 connections) — `package.json`
-- **webpack.config.js** (6 connections) — `webpack.config.js`
-- **copy-webpack-plugin** (3 connections) — `package.json`
-- **html-webpack-plugin** (3 connections) — `package.json`
+- **devDependencies** (21 connections) — `package.json`
 - **@babel/core@^7.23.0** (2 connections) — `package.json`
 - **babel-eslint@^10.1.0** (2 connections) — `package.json`
-- **@babel/eslint-parser@^7.28.5** (2 connections) — `package.json`
-- **babel-loader@^9.1.0** (2 connections) — `package.json`
-- **@babel/preset-env@^7.23.0** (2 connections) — `package.json`
-- **@babel/preset-react@^7.22.0** (2 connections) — `package.json`
-- **copy-webpack-plugin@^11.0.0** (2 connections) — `package.json`
 - **css-loader@^6.8.0** (2 connections) — `package.json`
 - **eslint@^8.50.0** (2 connections) — `package.json`
-- **eslint-config-react@^1.1.7** (2 connections) — `package.json`
-- **eslint-plugin-react@^7.37.5** (2 connections) — `package.json`
-- **eslint-plugin-react-hooks@^4.6.2** (2 connections) — `package.json`
-- **html-webpack-plugin@^5.5.0** (2 connections) — `package.json`
-- **prettier@^3.0.0** (2 connections) — `package.json`
 - **sass@^1.97.2** (2 connections) — `package.json`
-- **sass-loader@^16.0.6** (2 connections) — `package.json`
-- **style-loader@^3.3.0** (2 connections) — `package.json`
-- **webpack@^5.88.0** (2 connections) — `package.json`
-- **webpack-cli@^5.1.0** (2 connections) — `package.json`
 - **@babel/core** (2 connections) — `package.json`
-- *... and 26 more nodes in this community*
+- **babel-eslint** (2 connections) — `package.json`
+- **css-loader** (2 connections) — `package.json`
+- **eslint** (2 connections) — `package.json`
+- **sass** (2 connections) — `package.json`
 
 ## Relationships
 
-- [react](react.md) (3 shared connections)
-- [author](author.md) (1 shared connections)
-- [scripts](scripts.md) (1 shared connections)
+- [Community 31](Community_31.md) (6 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 45](Community_45.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 50](Community_50.md) (1 shared connections)
 
 ## Source Files
 
 - `package.json`
-- `webpack.config.js`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (100%)
+- EXTRACTED: 31 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
